@@ -32,6 +32,10 @@ struct HomeView: View {
                 Text("Select an input source above to start benchmarking")
                     .font(.caption)
                     .foregroundColor(.gray)
+                Text(BenchmarkConfig.buildDescription)
+                    .font(.caption2)
+                    .foregroundColor(BenchmarkConfig.isOptimizedBuild ? .gray : .orange)
+                    .multilineTextAlignment(.center)
                     .padding(.bottom)
             }
             .padding()

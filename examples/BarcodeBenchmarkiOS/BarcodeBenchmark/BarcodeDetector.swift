@@ -12,6 +12,12 @@ import CoreImage
 
 // MARK: - Dynamsoft Barcode Detector
 
+/// One CIContext for the whole app. Creating one per frame costs more than the
+/// pixel buffer conversion it performs.
+extension CIContext {
+    static let shared = CIContext(options: [.cacheIntermediates: false])
+}
+
 #if canImport(DynamsoftCaptureVisionBundle)
 import DynamsoftCaptureVisionBundle
 import DynamsoftBarcodeReaderBundle
@@ -19,15 +25,28 @@ import DynamsoftBarcodeReaderBundle
 class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationListener {
 
     private let cvr: CaptureVisionRouter
+    /// nil = license check still in flight, false = rejected or expired.
+    private(set) var licenseVerified: Bool?
 
     override init() {
         cvr = CaptureVisionRouter()
         super.init()
-        // Use a trial license key. Request a permanent key at https://www.dynamsoft.com/customer/license/trialLicense/?product=dcv&package=cross-platform
-        LicenseManager.initLicense("DLS2eyJoYW5kc2hha2VDb2RlIjoiMjM0ODEwLU1qTTBPREV3TFZSeWFXRnNVSEp2YWciLCJtYWluU2VydmVyVVJMIjoiaHR0cHM6Ly9tZGxzLmR5bmFtc29mdG9ubGluZS5jb20vIiwib3JnYW5pemF0aW9uSUQiOiIyMzQ4MTAiLCJzdGFuZGJ5U2VydmVyVVJMIjoiaHR0cHM6Ly9zZGxzLmR5bmFtc29mdG9ubGluZS5jb20vIiwiY2hlY2tDb2RlIjoxNzYwOTE2OTkyfQ==", verificationDelegate: self)
+        LicenseManager.initLicense(BenchmarkConfig.dynamsoftLicenseKey, verificationDelegate: self)
+        // The built-in preset ships BF_DEFAULT, which omits MaxiCode, DotCode,
+        // postal codes, MSI and Pharmacode — 1,900+ symbols in the synthetic
+        // corpus. Widen it to BF_ALL the same way the native and Android
+        // runners do, so the four readers face the same format list.
+        do {
+            let settings = try cvr.getSimplifiedSettings("ReadBarcodes_Default")
+            settings.barcodeSettings?.barcodeFormatIds = DynamsoftCaptureVisionBundle.BarcodeFormat(rawValue: 0xFFFF_FFFE_FFFF_FFFF)
+            try cvr.updateSettings("ReadBarcodes_Default", settings: settings)
+        } catch {
+            print("Dynamsoft settings error: \(error.localizedDescription)")
+        }
     }
 
     func onLicenseVerified(_ isSuccess: Bool, error: Error?) {
+        licenseVerified = isSuccess
         if !isSuccess {
             print("Dynamsoft license error: \(error?.localizedDescription ?? "Unknown error")")
         }
@@ -40,7 +59,7 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
 
     func detectBarcodes(in pixelBuffer: CVPixelBuffer) async throws -> [BarcodeInfo] {
         let ciImage = CIImage(cvPixelBuffer: pixelBuffer)
-        guard let cgImage = CIContext().createCGImage(ciImage, from: ciImage.extent) else {
+        guard let cgImage = CIContext.shared.createCGImage(ciImage, from: ciImage.extent) else {
             throw DetectionError.invalidImage
         }
         return try await detectBarcodes(in: UIImage(cgImage: cgImage))
@@ -128,7 +147,7 @@ class MLKitBarcodeDetector: BarcodeDetector {
 
     func detectBarcodes(in pixelBuffer: CVPixelBuffer) async throws -> [BarcodeInfo] {
         let ciImage = CIImage(cvPixelBuffer: pixelBuffer)
-        guard let cgImage = CIContext().createCGImage(ciImage, from: ciImage.extent) else {
+        guard let cgImage = CIContext.shared.createCGImage(ciImage, from: ciImage.extent) else {
             throw DetectionError.invalidImage
         }
         return try await detectBarcodes(in: UIImage(cgImage: cgImage))
@@ -309,13 +328,28 @@ class VisionBarcodeDetector: BarcodeDetector {
 
 #if canImport(ZXingCpp)
 import ZXingCpp
+import CoreVideo
 
 class ZXingCppBarcodeDetector: BarcodeDetector {
 
     private let reader: ZXIBarcodeReader
 
-    init() {
-        reader = ZXIBarcodeReader()
+    /// `options` mirrors the C++ runner in `datasets-from-dynamsoft/synthetic-benchmark`:
+    /// all formats, try harder / rotate / invert / downscale, local-average binarizer,
+    /// plain text, and a symbol cap instead of the wrapper's default of 255.
+    init(maxNumberOfSymbols: Int = BenchmarkConfig.zxingMaxSymbols) {
+        let options = ZXIReaderOptions()
+        options.formats = BenchmarkConfig.zxingFormats.map { NSNumber(value: $0.rawValue) }
+        options.tryHarder = true
+        options.tryRotate = true
+        options.tryInvert = true
+        options.tryDownscale = true
+        options.isPure = false
+        options.binarizer = .localAverage
+        options.maxNumberOfSymbols = maxNumberOfSymbols
+        options.eanAddOnSymbol = .read
+        options.textMode = .plain
+        reader = ZXIBarcodeReader(options: options)
     }
 
     func detectBarcodes(in image: UIImage) async throws -> [BarcodeInfo] {
@@ -323,50 +357,28 @@ class ZXingCppBarcodeDetector: BarcodeDetector {
             throw DetectionError.invalidImage
         }
         let results = try reader.read(cgImage)
-        let imgW = Int(image.size.width)
-        let imgH = Int(image.size.height)
-        return results.map { r in
-            var bounds: CGRect?
-            if imgW > 0 && imgH > 0 {
-                let pos = r.position
-                let xs = [pos.topLeft.x, pos.topRight.x, pos.bottomRight.x, pos.bottomLeft.x]
-                let ys = [pos.topLeft.y, pos.topRight.y, pos.bottomRight.y, pos.bottomLeft.y]
-                if let minX = xs.min(), let maxX = xs.max(),
-                   let minY = ys.min(), let maxY = ys.max() {
-                    bounds = CGRect(
-                        x: CGFloat(minX) / CGFloat(imgW),
-                        y: CGFloat(minY) / CGFloat(imgH),
-                        width: CGFloat(maxX - minX) / CGFloat(imgW),
-                        height: CGFloat(maxY - minY) / CGFloat(imgH)
-                    )
-                }
-            }
-            return BarcodeInfo(
-                format: mapFormat(r.format),
-                text: r.text,
-                decodeTimeMs: 0,
-                normalizedBounds: bounds
-            )
-        }
+        return map(results, width: cgImage.width, height: cgImage.height)
     }
 
     func detectBarcodes(in pixelBuffer: CVPixelBuffer) async throws -> [BarcodeInfo] {
         let results = try reader.read(pixelBuffer)
-        let bufW = CVPixelBufferGetWidth(pixelBuffer)
-        let bufH = CVPixelBufferGetHeight(pixelBuffer)
+        return map(results, width: CVPixelBufferGetWidth(pixelBuffer), height: CVPixelBufferGetHeight(pixelBuffer))
+    }
+
+    private func map(_ results: [ZXIResult], width: Int, height: Int) -> [BarcodeInfo] {
         return results.map { r in
             var bounds: CGRect?
-            if bufW > 0 && bufH > 0 {
+            if width > 0 && height > 0 {
                 let pos = r.position
                 let xs = [pos.topLeft.x, pos.topRight.x, pos.bottomRight.x, pos.bottomLeft.x]
                 let ys = [pos.topLeft.y, pos.topRight.y, pos.bottomRight.y, pos.bottomLeft.y]
                 if let minX = xs.min(), let maxX = xs.max(),
                    let minY = ys.min(), let maxY = ys.max() {
                     bounds = CGRect(
-                        x: CGFloat(minX) / CGFloat(bufW),
-                        y: CGFloat(minY) / CGFloat(bufH),
-                        width: CGFloat(maxX - minX) / CGFloat(bufW),
-                        height: CGFloat(maxY - minY) / CGFloat(bufH)
+                        x: CGFloat(minX) / CGFloat(width),
+                        y: CGFloat(minY) / CGFloat(height),
+                        width: CGFloat(maxX - minX) / CGFloat(width),
+                        height: CGFloat(maxY - minY) / CGFloat(height)
                     )
                 }
             }
@@ -374,32 +386,36 @@ class ZXingCppBarcodeDetector: BarcodeDetector {
         }
     }
 
-    // ZXIFormat is a plain C NS_ENUM; Swift does not camelCase these names so use rawValue.
-    // Values (sequential from 0): NONE=0 AZTEC=1 CODABAR=2 CODE_39=3 CODE_93=4 CODE_128=5
-    // DATA_BAR=6 DATA_BAR_EXPANDED=7 DATA_BAR_LIMITED=8 DATA_MATRIX=9 DX_FILM_EDGE=10
-    // EAN_8=11 EAN_13=12 ITF=13 MAXICODE=14 PDF_417=15 QR_CODE=16
-    // MICRO_QR_CODE=17 RMQR_CODE=18 UPC_A=19 UPC_E=20
+    // ZXIFormat is an unscoped C NS_ENUM, so the cases import unchanged. Switching
+    // on the cases instead of rawValue keeps this mapping valid across zxing-cpp
+    // releases - 3.x inserted Telepen and split the DataBar variants, which moved
+    // every constant after them.
     private func mapFormat(_ format: ZXIFormat) -> String {
-        switch format.rawValue {
-        case 1:  return "AZTEC"
-        case 2:  return "CODABAR"
-        case 3:  return "CODE_39"
-        case 4:  return "CODE_93"
-        case 5:  return "CODE_128"
-        case 6:  return "DATA_BAR"
-        case 7:  return "DATA_BAR_EXPANDED"
-        case 8:  return "DATA_BAR_LIMITED"
-        case 9:  return "DATA_MATRIX"
-        case 11: return "EAN_8"
-        case 12: return "EAN_13"
-        case 13: return "ITF"
-        case 15: return "PDF417"
-        case 16: return "QR_CODE"
-        case 17: return "MICRO_QR"
-        case 18: return "RMQR"
-        case 19: return "UPC_A"
-        case 20: return "UPC_E"
-        default: return "UNKNOWN"
+        switch format {
+        case .AZTEC:        return "AZTEC"
+        case .CODABAR:      return "CODABAR"
+        case .CODE_39:      return "CODE_39"
+        case .CODE_93:      return "CODE_93"
+        case .CODE_128:     return "CODE_128"
+        case .DATA_BAR:     return "DATA_BAR"
+        case .DATA_BAR_EXPANDED:          return "DATA_BAR_EXPANDED"
+        case .DATA_BAR_STACKED:           return "DATA_BAR_STACKED"
+        case .DATA_BAR_EXPANDED_STACKED:  return "DATA_BAR_EXPANDED_STACKED"
+        case .DATA_BAR_LIMITED:           return "DATA_BAR_LIMITED"
+        case .DATA_MATRIX:  return "DATA_MATRIX"
+        case .DX_FILM_EDGE: return "DX_FILM_EDGE"
+        case .TELEPEN:      return "TELEPEN"
+        case .EAN_8:        return "EAN_8"
+        case .EAN_13:       return "EAN_13"
+        case .ITF:          return "ITF"
+        case .MAXICODE:     return "MAXICODE"
+        case .PDF_417:      return "PDF_417"
+        case .QR_CODE:      return "QR_CODE"
+        case .MICRO_QR_CODE: return "MICRO_QR"
+        case .RMQR_CODE:    return "RMQR"
+        case .UPC_A:        return "UPC_A"
+        case .UPC_E:        return "UPC_E"
+        default:            return "UNKNOWN"
         }
     }
 }

@@ -45,10 +45,21 @@ class BenchmarkViewModel: ObservableObject {
     @Published var progressStatus: String = ""
     
     // MARK: - Shared Detector Instances
-    lazy var dynamsoftDetector = DynamsoftBarcodeDetector()
+    // Dynamsoft is created eagerly: its license check is asynchronous, and the
+    // HTTP server reports the result before the first image arrives.
+    let dynamsoftDetector = DynamsoftBarcodeDetector()
     lazy var mlkitDetector = MLKitBarcodeDetector()
     lazy var visionDetector = VisionBarcodeDetector()
     lazy var zxingcppDetector = ZXingCppBarcodeDetector()
+
+    /// "valid", "invalid" or "pending" — surfaced by GET /api/status.
+    var licenseState: String {
+        switch dynamsoftDetector.licenseVerified {
+        case .some(true):  return "valid"
+        case .some(false): return "invalid"
+        case .none:        return "pending"
+        }
+    }
     
     func reset() {
         dynamsoftResult = nil
@@ -83,6 +94,9 @@ class BenchmarkViewModel: ObservableObject {
             try server.start()
             webServer = server
             isWebServerRunning = true
+            // A full pass takes tens of minutes; auto-lock would suspend the app
+            // mid-run and drop the connection.
+            UIApplication.shared.isIdleTimerDisabled = true
             
             if let ip = getLocalIPAddress() {
                 serverURL = "http://\(ip):\(BenchmarkConfig.serverPort)"
@@ -97,6 +111,7 @@ class BenchmarkViewModel: ObservableObject {
         webServer = nil
         isWebServerRunning = false
         serverURL = ""
+        UIApplication.shared.isIdleTimerDisabled = false
     }
     
     private func getLocalIPAddress() -> String? {

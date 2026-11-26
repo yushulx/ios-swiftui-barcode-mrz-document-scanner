@@ -184,8 +184,12 @@ class BenchmarkWebServer {
             let config = "{\"showBenchmarkTime\": \(BenchmarkConfig.showBenchmarkTime)}"
             sendJSONResponse(config, connection: connection)
         case ("GET", "/api/status"):
-            let status = "{\"status\":\"running\",\"dynamsoft\":true,\"mlkit\":true,\"vision\":true,\"zxingcpp\":true}"
-            sendJSONResponse(status, connection: connection)
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let license = self.viewModel?.licenseState ?? "unknown"
+                let status = "{\"status\":\"running\",\"dynamsoft\":\(license == "valid"),\"dynamsoftLicense\":\"\(license)\",\"mlkit\":true,\"vision\":true,\"zxingcpp\":true}"
+                self.sendJSONResponse(status, connection: connection)
+            }
         case ("GET", "/api/video-progress"):
             sendJSONResponse(videoProgressJSON, connection: connection)
         case ("POST", "/api/benchmark"):
@@ -211,6 +215,10 @@ class BenchmarkWebServer {
         let fileTypeField = extractTextField(named: "fileType", from: body, boundary: boundary) ?? ""
         let isVideo = fileTypeField.hasPrefix("video") || isVideoData(fileData)
 
+        // Optional reader subset, mirroring the Android endpoint: "dbr,mlkit,vision,zxing".
+        let decoderField = extractTextField(named: "decoders", from: body, boundary: boundary)
+        let selection = DecoderSelection(decoderField)
+
         guard let vm = viewModel else {
             sendJSONResponse("{\"error\":\"Server not ready\"}", connection: connection)
             return
@@ -226,14 +234,39 @@ class BenchmarkWebServer {
                 await self.handleVideoBenchmark(fileData: fileData, dynDet: dynDet, mlDet: mlDet,
                                                 visDet: visDet, zxDet: zxDet, connection: connection)
             } else {
-                await self.handleImageBenchmark(fileData: fileData, dynDet: dynDet, mlDet: mlDet,
+                await self.handleImageBenchmark(fileData: fileData, selection: selection,
+                                                dynDet: dynDet, mlDet: mlDet,
                                                 visDet: visDet, zxDet: zxDet, connection: connection)
             }
         }
     }
 
+    /// Which readers a single request should run.
+    private struct DecoderSelection {
+        var dynamsoft = true
+        var mlkit = true
+        var vision = true
+        var zxingcpp = true
+
+        init(_ raw: String?) {
+            guard let raw = raw, !raw.isEmpty else { return }
+            let wanted = Set(raw.lowercased().split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) })
+            dynamsoft = wanted.contains("dbr") || wanted.contains("dynamsoft")
+            mlkit = wanted.contains("mlkit")
+            vision = wanted.contains("vision")
+            zxingcpp = wanted.contains("zxing")
+        }
+    }
+
+    private struct ReaderRun {
+        var barcodes: [BarcodeInfo] = []
+        var error: String?
+        var timeMs: Double = 0
+    }
+
     // MARK: - Image benchmark
     private func handleImageBenchmark(fileData: Data,
+                                      selection: DecoderSelection,
                                       dynDet: DynamsoftBarcodeDetector,
                                       mlDet: MLKitBarcodeDetector,
                                       visDet: VisionBarcodeDetector,
@@ -244,28 +277,36 @@ class BenchmarkWebServer {
             return
         }
 
-        let t0 = Date()
-        let dyn = (try? await dynDet.detectBarcodes(in: image)) ?? []
-        let dynTime = Int(Date().timeIntervalSince(t0) * 1000)
+        var runs: [(String, ReaderRun)] = []
 
-        let t1 = Date()
-        let ml  = (try? await mlDet.detectBarcodes(in: image))  ?? []
-        let mlTime = Int(Date().timeIntervalSince(t1) * 1000)
+        if selection.dynamsoft {
+            runs.append(("dynamsoft", await measure { try await dynDet.detectBarcodes(in: image) }))
+        }
+        if selection.mlkit {
+            runs.append(("mlkit", await measure { try await mlDet.detectBarcodes(in: image) }))
+        }
+        if selection.vision {
+            runs.append(("vision", await measure { try await visDet.detectBarcodes(in: image) }))
+        }
+        if selection.zxingcpp {
+            runs.append(("zxingcpp", await measure { try await zxDet.detectBarcodes(in: image) }))
+        }
 
-        let t2 = Date()
-        let vis = (try? await visDet.detectBarcodes(in: image)) ?? []
-        let visTime = Int(Date().timeIntervalSince(t2) * 1000)
-
-        let t3 = Date()
-        let zx = (try? await zxDet.detectBarcodes(in: image)) ?? []
-        let zxTime = Int(Date().timeIntervalSince(t3) * 1000)
-
-        let json = buildJSON(width: Int(image.size.width), height: Int(image.size.height),
-                             dyn: dyn, dynTime: dynTime,
-                             ml: ml,  mlTime: mlTime,
-                             vis: vis, visTime: visTime,
-                             zx: zx, zxTime: zxTime)
+        let json = buildJSON(width: Int(image.size.width), height: Int(image.size.height), runs: runs)
         sendJSONResponse(json, connection: connection)
+    }
+
+    /// Times one reader call and keeps the failure text instead of swallowing it,
+    /// so a crashed or unlicensed SDK shows up as an error, not as "no read".
+    private func measure(_ body: () async throws -> [BarcodeInfo]) async -> ReaderRun {
+        let started = Date()
+        do {
+            let barcodes = try await body()
+            return ReaderRun(barcodes: barcodes, timeMs: Date().timeIntervalSince(started) * 1000)
+        } catch {
+            return ReaderRun(barcodes: [], error: String(describing: error),
+                             timeMs: Date().timeIntervalSince(started) * 1000)
+        }
     }
 
     // MARK: - Video benchmark
@@ -400,20 +441,29 @@ class BenchmarkWebServer {
     }
 
     // MARK: - JSON builder
-    private func buildJSON(width: Int, height: Int,
-                           dyn: [BarcodeInfo], dynTime: Int,
-                           ml:  [BarcodeInfo], mlTime:  Int,
-                           vis: [BarcodeInfo], visTime: Int,
-                           zx:  [BarcodeInfo], zxTime:  Int) -> String {
+    private func buildJSON(width: Int, height: Int, runs: [(String, ReaderRun)]) -> String {
+        let readers = runs.map { name, run -> String in
+            var fields = ["\"count\": \(run.barcodes.count)",
+                          "\"timeMs\": \(String(format: "%.1f", run.timeMs))"]
+            if let error = run.error {
+                fields.append("\"error\": \"\(escapeJSON(error))\"")
+            }
+            fields.append("\"barcodes\": \(jsonBarcodes(run.barcodes))")
+            return "\"\(name)\": {\(fields.joined(separator: ", "))}"
+        }
         return """
         {
             "width": \(width), "height": \(height),
-            "dynamsoft": {"count": \(dyn.count), "timeMs": \(dynTime), "barcodes": \(jsonBarcodes(dyn))},
-            "mlkit":     {"count": \(ml.count),  "timeMs": \(mlTime),  "barcodes": \(jsonBarcodes(ml))},
-            "vision":    {"count": \(vis.count), "timeMs": \(visTime), "barcodes": \(jsonBarcodes(vis))},
-            "zxingcpp":  {"count": \(zx.count),  "timeMs": \(zxTime),  "barcodes": \(jsonBarcodes(zx))}
+            \(readers.joined(separator: ",\n    "))
         }
         """
+    }
+
+    private func escapeJSON(_ text: String) -> String {
+        text.replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "\"", with: "\\\"")
+            .replacingOccurrences(of: "\n", with: "\\n")
+            .replacingOccurrences(of: "\r", with: "\\r")
     }
 
     private func jsonBarcodes(_ list: [BarcodeInfo]) -> String {

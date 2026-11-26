@@ -33,6 +33,11 @@ struct ContentView: View {
                 }
         }
         .environmentObject(viewModel)
+        .task {
+            if BenchmarkConfig.autoStartServer && !viewModel.isWebServerRunning {
+                viewModel.startWebServer()
+            }
+        }
     }
 }
 

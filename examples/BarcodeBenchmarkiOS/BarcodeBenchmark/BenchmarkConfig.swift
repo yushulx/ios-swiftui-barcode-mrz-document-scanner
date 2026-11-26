@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import ZXingCpp
 
 class BenchmarkConfig {
     
@@ -17,9 +18,47 @@ class BenchmarkConfig {
     
     /// Web server port
     static let serverPort: UInt16 = 8080
+
+    /// Bring the HTTP endpoint up on launch so a benchmark pass can start
+    /// without tapping the toggle. Set to false to start it manually.
+    static let autoStartServer: Bool = true
+
+    /// zxing-cpp is a C++ core built by Swift Package Manager, so it inherits the
+    /// app's optimization level. A Debug build compiles it at -O0, which measured
+    /// ~13x slower on an iPhone 11 — numbers from that build compare nothing.
+    static var isOptimizedBuild: Bool {
+        #if DEBUG
+        return false
+        #else
+        return true
+        #endif
+    }
+
+    static var buildDescription: String {
+        isOptimizedBuild ? "Release build" : "Debug build: ZXing-C++ timings are ~13x too slow"
+    }
     
     /// Frame extraction interval for video processing (in seconds)
     static let frameInterval: Double = 0.5
+
+    /// Upper bound on symbols per image. zxing-cpp's iOS wrapper defaults to 255,
+    /// which keeps the multi-symbol scan running over every pyramid layer and the
+    /// inverted bitmap even after the last symbol on the frame was found.
+    static let zxingMaxSymbols: Int = 16
+
+    /// The symbologies this corpus actually contains, matching the explicit list
+    /// the C++ runner hands to zxing-cpp. Leaving the reader on "every format"
+    /// adds GS1 DataBar, which has no checksum to reject a bad read, and it
+    /// returns hundreds of spurious DataBar payloads on textured backgrounds.
+    static let zxingFormats: [ZXIFormat] = [
+        .AZTEC, .CODABAR, .CODE_39, .CODE_93, .CODE_128, .DATA_MATRIX,
+        .EAN_8, .EAN_13, .ITF, .MAXICODE, .PDF_417, .QR_CODE,
+        .MICRO_QR_CODE, .UPC_A, .UPC_E
+    ]
+
+    /// Dynamsoft Barcode Reader trial license. Request your own at
+    /// https://www.dynamsoft.com/customer/license/trialLicense/?product=dcv&package=cross-platform
+    static let dynamsoftLicenseKey: String = "DLS2eyJoYW5kc2hha2VDb2RlIjoiMjM0ODEwLU1qTTBPREV3TFZSeWFXRnNVSEp2YWciLCJtYWluU2VydmVyVVJMIjoiaHR0cHM6Ly9tZGxzLmR5bmFtc29mdG9ubGluZS5jb20vIiwib3JnYW5pemF0aW9uSUQiOiIyMzQ4MTAiLCJzdGFuZGJ5U2VydmVyVVJMIjoiaHR0cHM6Ly9zZGxzLmR5bmFtc29mdG9ubGluZS5jb20vIiwiY2hlY2tDb2RlIjoxNzYwOTE2OTkyfQ=="
     
     /// Dynamsoft Capture Vision Router template JSON
     static let dynamsoftTemplateJSON: String = """
