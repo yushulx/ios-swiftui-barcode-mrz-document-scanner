@@ -11,7 +11,7 @@
       "returned_pdf417_codes": 69,
       "payload_verified_codes": 47,
       "payload_verified_rate_pct": 53.41,
-      "avg_time_ms": 208.74,
+      "avg_time_ms": 203.63,
       "images_with_error": 0
     },
     "mlkit": {
@@ -20,7 +20,7 @@
       "returned_pdf417_codes": 56,
       "payload_verified_codes": 34,
       "payload_verified_rate_pct": 38.64,
-      "avg_time_ms": 73.97,
+      "avg_time_ms": 64.14,
       "images_with_error": 0
     },
     "vision": {
@@ -29,7 +29,7 @@
       "returned_pdf417_codes": 82,
       "payload_verified_codes": 59,
       "payload_verified_rate_pct": 67.05,
-      "avg_time_ms": 33.6,
+      "avg_time_ms": 33.28,
       "images_with_error": 0
     },
     "zxingcpp": {
@@ -38,7 +38,7 @@
       "returned_pdf417_codes": 50,
       "payload_verified_codes": 37,
       "payload_verified_rate_pct": 42.05,
-      "avg_time_ms": 144.87,
+      "avg_time_ms": 143.84,
       "images_with_error": 0
     }
   },
@@ -49,25 +49,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 135.9,
+        "timeMs": 138.8,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 61.1,
+        "timeMs": 61.5,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 192.2,
+        "timeMs": 198.6,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 92.1,
+        "timeMs": 92.5,
         "error": null
       }
     },
@@ -77,7 +77,7 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 21.6,
+        "timeMs": 16.4,
         "error": null
       },
       "mlkit": {
@@ -89,13 +89,13 @@
       "vision": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 55.6,
+        "timeMs": 61.7,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 11.7,
+        "timeMs": 11.8,
         "error": null
       }
     },
@@ -105,25 +105,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 24.4,
+        "timeMs": 22.5,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 20.7,
+        "timeMs": 19.4,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 21.4,
+        "timeMs": 21.9,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 12.9,
+        "timeMs": 12.5,
         "error": null
       }
     },
@@ -133,25 +133,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 161.8,
+        "timeMs": 160.6,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 37.4,
+        "timeMs": 37.9,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 40.6,
+        "timeMs": 40.4,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 186.0,
+        "timeMs": 184.0,
         "error": null
       }
     },
@@ -161,25 +161,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 265.7,
+        "timeMs": 262.7,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 36.5,
+        "timeMs": 36.6,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 31.1,
+        "timeMs": 31.2,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 189.8,
+        "timeMs": 188.8,
         "error": null
       }
     },
@@ -189,287 +189,7 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 401.4,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 36.6,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 30.9,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 178.3,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0018",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 214.8,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 62.8,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 29.5,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 156.8,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0020",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 333.5,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 36.6,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 29.1,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 170.5,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0022",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 333.9,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 36.9,
-        "error": null
-      },
-      "vision": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 56.6,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 171.9,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0024",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 419.4,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 63.4,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 28.3,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 179.1,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0025",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 245.2,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 51.1,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 27.4,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 164.1,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0026",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 247.4,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 57.6,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 26.6,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 169.6,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0028",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 406.8,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 65.6,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 27.0,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 145.0,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0029",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 410.0,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 36.1,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 30.4,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 154.3,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0030",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 467.3,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 37.3,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 27.4,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 157.0,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0031",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 486.4,
+        "timeMs": 398.5,
         "error": null
       },
       "mlkit": {
@@ -481,57 +201,225 @@
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 50.4,
+        "timeMs": 31.2,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 160.4,
+        "timeMs": 176.8,
         "error": null
       }
     },
     {
-      "image": "Excise_stamp_0032",
+      "image": "Excise_stamp_0018",
       "ground_truth": 1,
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 148.8,
+        "timeMs": 210.9,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 62.6,
+        "timeMs": 62.4,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 29.3,
+        "timeMs": 28.3,
         "error": null
       },
       "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 152.3,
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 156.2,
         "error": null
       }
     },
     {
-      "image": "Excise_stamp_0033",
+      "image": "Excise_stamp_0020",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 313.5,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 37.2,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 30.9,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 170.6,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0022",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 331.9,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 36.2,
+        "error": null
+      },
+      "vision": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 55.2,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 193.5,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0024",
       "ground_truth": 1,
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 146.2,
+        "timeMs": 422.8,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 54.6,
+        "timeMs": 63.4,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 27.0,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 178.6,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0025",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 241.7,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 51.5,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 28.0,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 164.8,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0026",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 244.5,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 58.0,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 26.7,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 168.8,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0028",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 404.9,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 65.7,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 27.6,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 144.3,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0029",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 406.9,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 37.0,
         "error": null
       },
       "vision": {
@@ -541,187 +429,47 @@
         "error": null
       },
       "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 155.4,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0030",
+      "ground_truth": 1,
+      "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 199.9,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0034",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 162.0,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 58.4,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 28.4,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 154.6,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0035",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 151.8,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 74.4,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 31.8,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 151.1,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0036",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 206.1,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 51.8,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 26.7,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 164.5,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0037",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 256.9,
+        "timeMs": 462.0,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 37.0,
+        "timeMs": 36.4,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 26.7,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 177.0,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0038",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 610.5,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 37.0,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 27.9,
+        "timeMs": 28.2,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 162.0,
+        "timeMs": 154.8,
         "error": null
       }
     },
     {
-      "image": "Excise_stamp_0039",
+      "image": "Excise_stamp_0031",
       "ground_truth": 1,
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 609.0,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 36.8,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 28.8,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 155.6,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0040",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 612.6,
+        "timeMs": 488.3,
         "error": null
       },
       "mlkit": {
@@ -733,219 +481,191 @@
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 29.9,
+        "timeMs": 48.0,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 157.7,
+        "timeMs": 163.4,
         "error": null
       }
     },
     {
-      "image": "Excise_stamp_0041",
+      "image": "Excise_stamp_0032",
       "ground_truth": 1,
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 152.6,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 61.0,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 29.7,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 158.3,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0042",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 225.5,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 103.4,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 29.2,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 151.4,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0043",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 527.1,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 38.1,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 27.3,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 150.4,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0044",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 196.1,
+        "timeMs": 145.5,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 46.5,
+        "timeMs": 63.0,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 27.9,
+        "timeMs": 23.5,
         "error": null
       },
       "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 181.2,
-        "error": null
-      }
-    },
-    {
-      "image": "Excise_stamp_0045",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 490.7,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 37.3,
-        "error": null
-      },
-      "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 28.1,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 149.3,
+        "timeMs": 149.6,
         "error": null
       }
     },
     {
-      "image": "Excise_stamp_0047",
+      "image": "Excise_stamp_0033",
       "ground_truth": 1,
       "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 428.0,
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 141.9,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 69.7,
+        "timeMs": 52.9,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 33.8,
+        "timeMs": 25.9,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 161.6,
+        "timeMs": 198.2,
         "error": null
       }
     },
     {
-      "image": "Excise_stamp_0048",
+      "image": "Excise_stamp_0034",
       "ground_truth": 1,
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 175.5,
+        "timeMs": 158.4,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 55.0,
+        "timeMs": 57.5,
         "error": null
       },
       "vision": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 91.0,
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 28.0,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 153.4,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0035",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 148.7,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 73.1,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 31.0,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 162.0,
+        "timeMs": 150.6,
         "error": null
       }
     },
     {
-      "image": "Excise_stamp_0050",
+      "image": "Excise_stamp_0036",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 202.1,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 49.6,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 27.1,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 162.2,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0037",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 250.5,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 35.4,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 23.8,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 173.4,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0038",
       "ground_truth": 1,
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 465.9,
+        "timeMs": 611.0,
         "error": null
       },
       "mlkit": {
@@ -957,23 +677,135 @@
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
+        "timeMs": 26.7,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 160.3,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0039",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 607.2,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 36.2,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
         "timeMs": 27.9,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 152.9,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0040",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 611.3,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 36.2,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 28.4,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 154.1,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0041",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 148.9,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 59.1,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 26.7,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 156.1,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0042",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 224.2,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 102.7,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 33.0,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 146.5,
+        "timeMs": 155.5,
         "error": null
       }
     },
     {
-      "image": "Excise_stamp_0051",
+      "image": "Excise_stamp_0043",
       "ground_truth": 1,
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 634.1,
+        "timeMs": 522.7,
         "error": null
       },
       "mlkit": {
@@ -983,15 +815,183 @@
         "error": null
       },
       "vision": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 36.9,
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 27.5,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 149.6,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0044",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 193.8,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 46.5,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 27.8,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 158.4,
+        "timeMs": 179.5,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0045",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 490.8,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 36.7,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 27.1,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 147.8,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0047",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 425.4,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 69.0,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 32.7,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 158.9,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0048",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 171.2,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 55.3,
+        "error": null
+      },
+      "vision": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 89.2,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 160.6,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0050",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 466.5,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 36.1,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 29.0,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 143.5,
+        "error": null
+      }
+    },
+    {
+      "image": "Excise_stamp_0051",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 606.6,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 36.6,
+        "error": null
+      },
+      "vision": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 39.4,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 157.8,
         "error": null
       }
     },
@@ -1001,25 +1001,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 199.8,
+        "timeMs": 196.1,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 72.6,
+        "timeMs": 71.6,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 69.7,
+        "timeMs": 70.5,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 160.5,
+        "timeMs": 158.8,
         "error": null
       }
     },
@@ -1029,25 +1029,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 237.2,
+        "timeMs": 233.1,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 71.7,
+        "timeMs": 70.5,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 39.5,
+        "timeMs": 40.3,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 166.4,
+        "timeMs": 164.4,
         "error": null
       }
     },
@@ -1057,25 +1057,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 170.5,
+        "timeMs": 173.4,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 82.1,
+        "timeMs": 81.6,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 26.9,
+        "timeMs": 26.7,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 155.7,
+        "timeMs": 158.1,
         "error": null
       }
     },
@@ -1085,25 +1085,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 128.2,
+        "timeMs": 126.0,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 76.5,
+        "timeMs": 77.6,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 33.2,
+        "timeMs": 33.4,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 146.8,
+        "timeMs": 147.6,
         "error": null
       }
     },
@@ -1113,25 +1113,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 188.9,
+        "timeMs": 189.0,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 103.8,
+        "timeMs": 80.5,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 32.1,
+        "timeMs": 29.2,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 168.0,
+        "timeMs": 168.3,
         "error": null
       }
     },
@@ -1141,25 +1141,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 389.1,
+        "timeMs": 388.0,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 139.9,
+        "timeMs": 116.5,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 37.6,
+        "timeMs": 35.7,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 240.0,
+        "timeMs": 239.8,
         "error": null
       }
     },
@@ -1169,25 +1169,25 @@
       "dynamsoft": {
         "correct": 5,
         "returned_pdf417": 6,
-        "timeMs": 156.6,
+        "timeMs": 154.4,
         "error": null
       },
       "mlkit": {
         "correct": 3,
         "returned_pdf417": 3,
-        "timeMs": 512.7,
+        "timeMs": 496.8,
         "error": null
       },
       "vision": {
         "correct": 5,
         "returned_pdf417": 6,
-        "timeMs": 57.4,
+        "timeMs": 59.2,
         "error": null
       },
       "zxingcpp": {
         "correct": 6,
         "returned_pdf417": 6,
-        "timeMs": 524.7,
+        "timeMs": 523.1,
         "error": null
       }
     },
@@ -1197,25 +1197,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 141.0,
+        "timeMs": 140.1,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 223.3,
+        "timeMs": 183.9,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 35.1,
+        "timeMs": 33.6,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 202.0,
+        "timeMs": 199.6,
         "error": null
       }
     },
@@ -1225,19 +1225,19 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 22.1,
+        "timeMs": 21.8,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 17.3,
+        "timeMs": 17.6,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 12.2,
+        "timeMs": 15.9,
         "error": null
       },
       "zxingcpp": {
@@ -1253,25 +1253,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 15.0,
+        "timeMs": 15.5,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 23.1,
+        "timeMs": 23.0,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 16.0,
+        "timeMs": 16.3,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 9.4,
+        "timeMs": 9.5,
         "error": null
       }
     },
@@ -1281,25 +1281,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 39.3,
+        "timeMs": 39.7,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 31.9,
+        "timeMs": 32.2,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 17.4,
+        "timeMs": 19.0,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 45.9,
+        "timeMs": 46.3,
         "error": null
       }
     },
@@ -1309,25 +1309,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 34.4,
+        "timeMs": 36.2,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 14.7,
+        "timeMs": 14.6,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 20.4,
+        "timeMs": 18.7,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 39.8,
+        "timeMs": 39.9,
         "error": null
       }
     },
@@ -1337,25 +1337,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 36.6,
+        "timeMs": 35.8,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 21.7,
+        "timeMs": 21.4,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 18.9,
+        "timeMs": 20.0,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 41.3,
+        "timeMs": 41.4,
         "error": null
       }
     },
@@ -1365,35 +1365,7 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 48.9,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 14.0,
-        "error": null
-      },
-      "vision": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 20.2,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 44.2,
-        "error": null
-      }
-    },
-    {
-      "image": "Special_0109",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 1,
-        "returned_pdf417": 1,
-        "timeMs": 48.3,
+        "timeMs": 46.5,
         "error": null
       },
       "mlkit": {
@@ -1405,7 +1377,35 @@
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 17.7,
+        "timeMs": 20.1,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 44.0,
+        "error": null
+      }
+    },
+    {
+      "image": "Special_0109",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 48.0,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 13.9,
+        "error": null
+      },
+      "vision": {
+        "correct": 1,
+        "returned_pdf417": 1,
+        "timeMs": 19.5,
         "error": null
       },
       "zxingcpp": {
@@ -1421,25 +1421,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 34.2,
+        "timeMs": 32.9,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 21.8,
+        "timeMs": 22.8,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 19.8,
+        "timeMs": 19.1,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 39.2,
+        "timeMs": 39.3,
         "error": null
       }
     },
@@ -1449,25 +1449,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 89.6,
+        "timeMs": 86.6,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 93.0,
+        "timeMs": 92.7,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 29.8,
+        "timeMs": 29.3,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 102.0,
+        "timeMs": 101.6,
         "error": null
       }
     },
@@ -1477,25 +1477,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 27.8,
+        "timeMs": 26.9,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 19.1,
+        "timeMs": 18.5,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 18.3,
+        "timeMs": 17.0,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 20.9,
+        "timeMs": 21.0,
         "error": null
       }
     },
@@ -1511,13 +1511,13 @@
       "mlkit": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 33.4,
+        "timeMs": 33.8,
         "error": null
       },
       "vision": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 22.6,
+        "timeMs": 24.2,
         "error": null
       },
       "zxingcpp": {
@@ -1533,25 +1533,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 17.1,
+        "timeMs": 18.2,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 19.9,
+        "timeMs": 20.6,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 10.6,
+        "timeMs": 12.2,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 11.1,
+        "timeMs": 11.4,
         "error": null
       }
     },
@@ -1561,25 +1561,25 @@
       "dynamsoft": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 26.4,
+        "timeMs": 29.3,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 10.4,
+        "timeMs": 10.3,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 17.2,
+        "timeMs": 20.1,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 24.2,
+        "timeMs": 24.7,
         "error": null
       }
     },
@@ -1589,7 +1589,7 @@
       "dynamsoft": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 55.8,
+        "timeMs": 58.6,
         "error": null
       },
       "mlkit": {
@@ -1601,13 +1601,13 @@
       "vision": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 19.2,
+        "timeMs": 18.6,
         "error": null
       },
       "zxingcpp": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 60.4,
+        "timeMs": 59.9,
         "error": null
       }
     },
@@ -1617,25 +1617,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 257.5,
+        "timeMs": 216.9,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 2,
-        "timeMs": 139.5,
+        "timeMs": 134.7,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 2,
-        "timeMs": 40.1,
+        "timeMs": 40.3,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 2,
-        "timeMs": 182.6,
+        "timeMs": 178.2,
         "error": null
       }
     },
@@ -1645,25 +1645,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 195.4,
+        "timeMs": 143.8,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 82.6,
+        "timeMs": 79.7,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 34.0,
+        "timeMs": 32.8,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 180.1,
+        "timeMs": 176.1,
         "error": null
       }
     },
@@ -1673,25 +1673,25 @@
       "dynamsoft": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 143.4,
+        "timeMs": 136.1,
         "error": null
       },
       "mlkit": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 69.5,
+        "timeMs": 67.3,
         "error": null
       },
       "vision": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 33.0,
+        "timeMs": 28.6,
         "error": null
       },
       "zxingcpp": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 156.6,
+        "timeMs": 152.2,
         "error": null
       }
     },
@@ -1701,25 +1701,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 148.3,
+        "timeMs": 143.8,
         "error": null
       },
       "mlkit": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 50.9,
+        "timeMs": 51.4,
         "error": null
       },
       "vision": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 37.4,
+        "timeMs": 40.3,
         "error": null
       },
       "zxingcpp": {
         "correct": 1,
         "returned_pdf417": 1,
-        "timeMs": 98.7,
+        "timeMs": 98.4,
         "error": null
       }
     },
@@ -1729,25 +1729,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 61.6,
+        "timeMs": 60.0,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 23.4,
+        "timeMs": 23.6,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 18.4,
+        "timeMs": 17.8,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 49.8,
+        "timeMs": 49.9,
         "error": null
       }
     },
@@ -1757,25 +1757,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 144.5,
+        "timeMs": 137.2,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 85.1,
+        "timeMs": 85.5,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 31.0,
+        "timeMs": 29.0,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 192.2,
+        "timeMs": 187.9,
         "error": null
       }
     },
@@ -1785,25 +1785,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 147.2,
+        "timeMs": 142.0,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 133.3,
+        "timeMs": 91.9,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 34.3,
+        "timeMs": 33.1,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 171.1,
+        "timeMs": 168.2,
         "error": null
       }
     },
@@ -1813,25 +1813,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 151.0,
+        "timeMs": 141.9,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 170.8,
+        "timeMs": 130.9,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 35.7,
+        "timeMs": 33.9,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 189.7,
+        "timeMs": 187.2,
         "error": null
       }
     },
@@ -1841,25 +1841,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 166.2,
+        "timeMs": 139.5,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 168.4,
+        "timeMs": 126.8,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 37.1,
+        "timeMs": 32.8,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 186.3,
+        "timeMs": 186.0,
         "error": null
       }
     },
@@ -1869,25 +1869,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 147.9,
+        "timeMs": 141.8,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 168.8,
+        "timeMs": 127.3,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 35.5,
+        "timeMs": 36.6,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 179.4,
+        "timeMs": 177.3,
         "error": null
       }
     },
@@ -1897,41 +1897,13 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 150.3,
+        "timeMs": 141.5,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 111.3,
-        "error": null
-      },
-      "vision": {
-        "correct": 0,
-        "returned_pdf417": 1,
-        "timeMs": 34.7,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 1,
-        "timeMs": 165.8,
-        "error": null
-      }
-    },
-    {
-      "image": "Special_0280",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 1,
-        "timeMs": 146.4,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 1,
-        "timeMs": 115.6,
+        "timeMs": 69.7,
         "error": null
       },
       "vision": {
@@ -1942,8 +1914,36 @@
       },
       "zxingcpp": {
         "correct": 0,
+        "returned_pdf417": 1,
+        "timeMs": 162.8,
+        "error": null
+      }
+    },
+    {
+      "image": "Special_0280",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 1,
+        "timeMs": 138.3,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 1,
+        "timeMs": 74.3,
+        "error": null
+      },
+      "vision": {
+        "correct": 0,
+        "returned_pdf417": 1,
+        "timeMs": 31.5,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 190.4,
+        "timeMs": 188.8,
         "error": null
       }
     },
@@ -1953,13 +1953,13 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 148.4,
+        "timeMs": 137.0,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 117.3,
+        "timeMs": 75.0,
         "error": null
       },
       "vision": {
@@ -1971,7 +1971,7 @@
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 205.7,
+        "timeMs": 203.7,
         "error": null
       }
     },
@@ -1981,25 +1981,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 148.3,
+        "timeMs": 139.1,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 94.4,
+        "timeMs": 53.8,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 31.5,
+        "timeMs": 33.9,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 170.4,
+        "timeMs": 166.2,
         "error": null
       }
     },
@@ -2009,25 +2009,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 147.9,
+        "timeMs": 137.1,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 115.6,
+        "timeMs": 74.4,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 33.5,
+        "timeMs": 32.7,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 158.1,
+        "timeMs": 155.8,
         "error": null
       }
     },
@@ -2037,25 +2037,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 146.9,
+        "timeMs": 135.3,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 96.6,
+        "timeMs": 56.3,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 31.9,
+        "timeMs": 31.3,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 157.3,
+        "timeMs": 153.4,
         "error": null
       }
     },
@@ -2065,19 +2065,47 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 147.3,
+        "timeMs": 142.2,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 124.9,
+        "timeMs": 83.3,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 34.0,
+        "timeMs": 33.0,
+        "error": null
+      },
+      "zxingcpp": {
+        "correct": 0,
+        "returned_pdf417": 0,
+        "timeMs": 179.2,
+        "error": null
+      }
+    },
+    {
+      "image": "Special_0288",
+      "ground_truth": 1,
+      "dynamsoft": {
+        "correct": 0,
+        "returned_pdf417": 1,
+        "timeMs": 135.0,
+        "error": null
+      },
+      "mlkit": {
+        "correct": 0,
+        "returned_pdf417": 1,
+        "timeMs": 85.6,
+        "error": null
+      },
+      "vision": {
+        "correct": 0,
+        "returned_pdf417": 1,
+        "timeMs": 31.0,
         "error": null
       },
       "zxingcpp": {
@@ -2088,58 +2116,30 @@
       }
     },
     {
-      "image": "Special_0288",
-      "ground_truth": 1,
-      "dynamsoft": {
-        "correct": 0,
-        "returned_pdf417": 1,
-        "timeMs": 146.3,
-        "error": null
-      },
-      "mlkit": {
-        "correct": 0,
-        "returned_pdf417": 1,
-        "timeMs": 125.5,
-        "error": null
-      },
-      "vision": {
-        "correct": 0,
-        "returned_pdf417": 1,
-        "timeMs": 34.0,
-        "error": null
-      },
-      "zxingcpp": {
-        "correct": 0,
-        "returned_pdf417": 0,
-        "timeMs": 187.1,
-        "error": null
-      }
-    },
-    {
       "image": "Special_0290",
       "ground_truth": 1,
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 152.5,
+        "timeMs": 142.8,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 169.1,
+        "timeMs": 126.5,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 36.0,
+        "timeMs": 33.9,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 199.9,
+        "timeMs": 198.4,
         "error": null
       }
     },
@@ -2149,25 +2149,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 149.6,
+        "timeMs": 142.5,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 125.1,
+        "timeMs": 85.1,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 36.7,
+        "timeMs": 31.8,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 215.0,
+        "timeMs": 208.9,
         "error": null
       }
     },
@@ -2177,25 +2177,25 @@
       "dynamsoft": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 147.5,
+        "timeMs": 140.3,
         "error": null
       },
       "mlkit": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 102.4,
+        "timeMs": 61.2,
         "error": null
       },
       "vision": {
         "correct": 2,
         "returned_pdf417": 2,
-        "timeMs": 33.5,
+        "timeMs": 32.8,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 182.9,
+        "timeMs": 180.5,
         "error": null
       }
     },
@@ -2205,25 +2205,25 @@
       "dynamsoft": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 148.6,
+        "timeMs": 143.0,
         "error": null
       },
       "mlkit": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 111.3,
+        "timeMs": 87.1,
         "error": null
       },
       "vision": {
         "correct": 0,
         "returned_pdf417": 1,
-        "timeMs": 28.4,
+        "timeMs": 28.1,
         "error": null
       },
       "zxingcpp": {
         "correct": 0,
         "returned_pdf417": 0,
-        "timeMs": 173.0,
+        "timeMs": 168.9,
         "error": null
       }
     }

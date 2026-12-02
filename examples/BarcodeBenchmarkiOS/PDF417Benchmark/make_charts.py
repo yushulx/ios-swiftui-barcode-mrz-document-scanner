@@ -21,9 +21,9 @@ from pathlib import Path
 #   ("desktop", key) -> results/platform_matrix.json ["desktop"][key]
 #   ("summary", key) -> results/summary.json ["engines"][key]
 ENGINES = [
-    ("Dynamsoft (tuned)",    "ios",     "full",     False),
+    ("Dynamsoft (tuned)",    "ios",     "pyNeural", False),
     ("Dynamsoft (default)",  "ios",     "baseline", False),
-    ("Dynamsoft (tuned)",    "desktop", "full",     True),
+    ("Dynamsoft (tuned)",    "desktop", "pyNeural", True),
     ("Dynamsoft (default)",  "desktop", "baseline", True),
     ("Google ML Kit",        "summary", "mlkit",    False),
     ("ZXing-CPP",            "summary", "zxingcpp", False),

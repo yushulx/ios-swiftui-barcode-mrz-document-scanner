@@ -24,7 +24,7 @@ import DynamsoftBarcodeReaderBundle
 
 class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationListener {
 
-    private let cvr: CaptureVisionRouter
+    private var cvr: CaptureVisionRouter
     private let pdf417Profile: Bool
     /// nil = license check still in flight, false = rejected or expired.
     private(set) var licenseVerified: Bool?
@@ -88,10 +88,34 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
         }
         do {
             if profile.usesPythonTemplate {
-                // Load the desktop chain verbatim. No settings are layered on top,
+                // Load a desktop preset verbatim. No settings are layered on top,
                 // so the only remaining variable versus Python is the SDK build.
-                _ = try cvr.initSettings(BenchmarkConfig.pythonDefaultTemplateJSON)
-                activeSettingsDescription = "template=python ReadBarcodes_Default (verbatim)"
+                let json: String
+                var desc: String
+                switch profile {
+                case .pyReadRate:
+                    json = BenchmarkConfig.pythonReadRateTemplateJSON
+                    desc = "template=python ReadBarcodes_ReadRateFirst (verbatim)"
+                case .pyNeural:
+                    // Desktop chain + pinned localization list. `scaleDownThreshold`
+                    // is applied afterwards via the simplified settings so the
+                    // desktop `thr=99999` variant can be reproduced exactly.
+                    json = BenchmarkConfig.pythonDefaultNeuralTemplateJSON(
+                        modes: profile.localizationModes)
+                    desc = "template=python ReadBarcodes_Default + neural localization"
+                default:
+                    json = BenchmarkConfig.pythonDefaultTemplateJSON
+                    desc = "template=python ReadBarcodes_Default (verbatim)"
+                }
+                _ = try cvr.initSettings(json)
+                if profile == .pyNeural {
+                    // Match the desktop variant that turns SDK downscaling off.
+                    let s = try cvr.getSimplifiedSettings("ReadBarcodes_Default")
+                    s.barcodeSettings?.scaleDownThreshold = profile.scaleDownThreshold
+                    _ = try cvr.updateSettings("ReadBarcodes_Default", settings: s)
+                    desc += " thr=\(profile.scaleDownThreshold)"
+                }
+                activeSettingsDescription = desc
                 activeProfile = profile
                 return true
             }
@@ -106,14 +130,18 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
                 activeProfile = profile
                 return true
             }
-            // Leaving any custom template (PDF417-specialised or the Python chain)
-            // MUST reload the stock mobile preset first. `updateSettings` only
-            // patches the template that is currently loaded, so without this the
-            // stock profile would silently keep running the previous chain - which
-            // is exactly how a "default" run can report a tuned number.
+            // Leaving any custom template MUST restore the stock preset. A fresh
+            // CaptureVisionRouter is the only reliable reset: `initSettingsFromFile`
+            // cannot find "dcv-mobile-templates.json" at runtime because the file
+            // lives inside the framework bundle, not the app bundle, so that call
+            // failed silently and left the previous chain running. Rebuilding the
+            // router drops every setting back to the SDK's shipped defaults.
             if activeProfile.usesPDF417Template || activeProfile.usesPythonTemplate {
-                _ = try cvr.initSettingsFromFile("dcv-mobile-templates.json")
-                activeSettingsDescription = "reset to stock dcv-mobile-templates.json"
+                let fresh = CaptureVisionRouter()
+                LicenseManager.initLicense(BenchmarkConfig.dynamsoftLicenseKey,
+                                           verificationDelegate: self)
+                cvr = fresh
+                activeSettingsDescription = "reset via fresh CaptureVisionRouter"
             }
             let settings = try cvr.getSimplifiedSettings("ReadBarcodes_Default")
             settings.barcodeSettings?.barcodeFormatIds =
@@ -206,7 +234,8 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
     /// own template in `applyProfile`.
     private var activeTemplateName: String {
         if activeProfile.usesPDF417Template { return "ReadPDF417_Tuned" }
-        // The Python chain also names its capture template ReadBarcodes_Default.
+        if activeProfile == .pyReadRate { return "ReadBarcodes_ReadRateFirst" }
+        // The Python default chain also names its capture template ReadBarcodes_Default.
         return "ReadBarcodes_Default"
     }
 

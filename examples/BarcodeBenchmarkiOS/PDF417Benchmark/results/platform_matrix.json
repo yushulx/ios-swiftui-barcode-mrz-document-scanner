@@ -4,25 +4,20 @@
     "baseline": {
       "returned_codes": 78,
       "reading_rate_pct": 88.64,
-      "avg_time_ms": 74.2
+      "avg_time_ms": 76.6
     },
-    "full": {
+    "pyNeural": {
       "returned_codes": 83,
       "reading_rate_pct": 94.32,
-      "avg_time_ms": 79.8
+      "avg_time_ms": 86.0
     },
-    "scaleOffOnly": {
-      "returned_codes": 82,
-      "reading_rate_pct": 93.18,
-      "avg_time_ms": 81.0
-    },
-    "localizationOnly": {
-      "returned_codes": 79,
-      "reading_rate_pct": 89.77,
-      "avg_time_ms": 77.9
+    "pyReadRate": {
+      "returned_codes": 83,
+      "reading_rate_pct": 94.32,
+      "avg_time_ms": 384.7
     }
   },
-  "protocol": "reading rate = returned PDF417 results / 88 ground-truth codes. Every run uploads the untouched JPEG; no caller-side resize. Each iOS profile is measured on a freshly launched app, because switching between custom templates requires reloading the stock preset.",
+  "protocol": "reading rate = returned PDF417 results / 88 ground-truth codes. Images uploaded exactly as stored; no caller-side resize. Each iOS configuration starts from a freshly constructed CaptureVisionRouter so no template state carries over.",
   "dataset": {
     "images": 78,
     "pdf417_codes": 88
@@ -31,35 +26,50 @@
     "baseline": {
       "returned_codes": 69,
       "reading_rate_pct": 78.41,
-      "avg_time_ms": 208.74
-    },
-    "full": {
-      "returned_codes": 77,
-      "reading_rate_pct": 87.5,
-      "avg_time_ms": 190.77
+      "avg_time_ms": 203.63
     },
     "pyTemplate": {
       "returned_codes": 77,
       "reading_rate_pct": 87.5,
-      "avg_time_ms": 194.35
+      "avg_time_ms": 192.16
+    },
+    "full": {
+      "returned_codes": 80,
+      "reading_rate_pct": 90.91,
+      "avg_time_ms": 219.32
+    },
+    "full2300": {
+      "returned_codes": 77,
+      "reading_rate_pct": 87.5,
+      "avg_time_ms": 209.56
+    },
+    "pyNeural": {
+      "returned_codes": 83,
+      "reading_rate_pct": 94.32,
+      "avg_time_ms": 196.93
+    },
+    "pyReadRate": {
+      "returned_codes": 83,
+      "reading_rate_pct": 94.32,
+      "avg_time_ms": 639.52
     },
     "vision": {
       "label": "Apple Vision",
       "returned_codes": 82,
       "reading_rate_pct": 93.18,
-      "avg_time_ms": 33.6
+      "avg_time_ms": 33.28
     },
     "mlkit": {
       "label": "Google ML Kit",
       "returned_codes": 56,
       "reading_rate_pct": 63.64,
-      "avg_time_ms": 73.97
+      "avg_time_ms": 64.14
     },
     "zxingcpp": {
       "label": "ZXing-CPP",
       "returned_codes": 50,
       "reading_rate_pct": 56.82,
-      "avg_time_ms": 144.87
+      "avg_time_ms": 143.84
     }
   }
 }

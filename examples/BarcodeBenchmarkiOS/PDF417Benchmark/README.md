@@ -9,18 +9,19 @@ iPhone 13, iOS 26.5.2, Release build:
 
 | SDK | Detected / 88 | Reading Rate | Avg time (ms/image) |
 |---|---:|---:|---:|
-| Dynamsoft Barcode Reader (desktop preset) | 77 | **87.50%** | 194.4 |
-| Apple Vision | 82 | 93.18% | **33.6** |
-| Dynamsoft Barcode Reader (default) | 69 | 78.41% | 208.7 |
-| Google ML Kit | 56 | 63.64% | 74.0 |
-| ZXing-CPP | 50 | 56.82% | 144.9 |
+| Dynamsoft Barcode Reader (desktop template + localization) | 83 | **94.32%** | 196.9 |
+| Apple Vision | 82 | 93.18% | **33.3** |
+| Dynamsoft Barcode Reader (iOS camera template) | 69 | 78.41% | 203.6 |
+| Google ML Kit | 56 | 63.64% | 64.1 |
+| ZXing-CPP | 50 | 56.82% | 143.8 |
 
-Desktop Python, same SDK and template, for reference:
+Desktop Python, same template and settings, for reference:
 
 | Configuration | Detected / 88 | Reading Rate | Avg time (ms/image) |
 |---|---:|---:|---:|
-| Dynamsoft (tuned) | 83 | **94.32%** | 79.8 |
-| Dynamsoft (default) | 78 | 88.64% | 74.2 |
+| Desktop template + localization + `thr=99999` | 83 | **94.32%** | 86.0 |
+| Desktop template as shipped | 78 | 88.64% | 76.6 |
+| `ReadRateFirst` preset | 83 | 94.32% | 384.7 |
 
 Reading rate = returned PDF417 results / 88 ground-truth codes. Raw records are
 in `results/`, the cross-platform matrix in `results/platform_matrix.json`.
@@ -32,26 +33,38 @@ in `results/`, the cross-platform matrix in `results/platform_matrix.json`.
 - Uploaded over USB to the app's HTTP server on port 8080.
 
 **Images are decoded exactly as stored in the dataset.** No image is resized,
-re-encoded or otherwise prepared outside the SDK. The only scaling is the SDK's
+re-encoded or otherwise prepared outside the SDK; the only scaling is the SDK's
 own `scaleDownThreshold` template parameter.
 
-### Dynamsoft configurations
+### The iOS default template is camera-tuned
 
-| Profile | Settings |
+The iOS SDK's shipped `ReadBarcodes_Default` is built for a live camera preview,
+so it omits stages the desktop template relies on:
+
+| Stage group | Desktop template | iOS shipped template |
+|---|---|---|
+| Region pre-detection | `SST_PREDETECT_REGIONS` | — |
+| Localization refinement | `SST_LOCALIZE_BARCODES` | — |
+| Before decoding | deformation resistance, barcode completion, barcode image scaling | — |
+| Image preparation | text-zone detection + removal from binary | — |
+| Mirror mode | `MM_BOTH` on 2D formats | normal only |
+
+Load the desktop template from `templates/` when decoding still images.
+
+### Dynamsoft profiles
+
+| Profile | Template / settings |
 |---|---|
-| `default` | stock `ReadBarcodes_Default`: `scaleDownThreshold=2300`, `localizationModes [2,16,4,8]` |
-| `full` | `localizationModes [2,8,4,16,512,32,128,-1]`, `scaleDownThreshold=99999` |
-| `full2300` | full localization, `scaleDownThreshold=2300` |
-| `pdf417Tuned` | dedicated `task-pdf-417` template: `PDF417Localization` Core ML model + 3 deblur passes |
-| `pyTemplate` | desktop `ReadBarcodes_Default` from `templates/DBR-PresetTemplates.json`, loaded verbatim |
+| `default` | iOS camera-tuned `ReadBarcodes_Default`, unchanged |
+| `pyTemplate` | desktop `ReadBarcodes_Default` (`templates/DBR-Default.json`), verbatim |
+| `pyNeural` | desktop template + explicit localization list + `scaleDownThreshold=99999` — **best result** |
+| `pyReadRate` | desktop `ReadBarcodes_ReadRateFirst` (`templates/DBR-ReadRateFirst.json`), verbatim |
+| `full` | iOS template + 8-mode localization + `thr=99999` |
+| `full2300` | iOS template + 8-mode localization + `thr=2300` |
 
-`512` is the neural-network localizer; `99999` keeps full resolution. Pass the
-profile with `--dbr-profile`; the app switches it at runtime.
-
-Measured effect of each setting (iOS): stock 69 → `full2300` 77 → `full` 77 → `pyTemplate` 77 codes.
-`pyTemplate` loads the desktop preset verbatim and reaches the same 77 codes as hand-tuning.
-On desktop the same direction holds: stock 78 → `scaleDownThreshold=99999` only 82
-→ both 83 codes. Pre-resizing the image yourself makes both platforms worse.
+Progression on device: `default` 69 → `pyTemplate` 77 → `full` 80 → `pyNeural` 83 codes.
+`pyReadRate` also reaches 83 but costs 639.5 ms against 196.9 ms, so the
+localization list is the better trade.
 
 ### Symbology mode
 
@@ -65,6 +78,15 @@ The app scans **all formats by default**. PDF417-only is opt-in:
 
 `dbrProfile` and `imageInput` apply only in PDF417 mode; camera views are unaffected.
 
+### Template switching
+
+Applying a template with `initSettings` replaces whatever was loaded, while
+`updateSettings` only patches the current one. Reverting from a custom template
+therefore rebuilds the `CaptureVisionRouter`; without that reset a "default" run
+keeps executing the previous chain and reports inflated numbers.
+`initSettingsFromFile` is not a usable reset because the preset lives inside the
+framework bundle, not the app bundle.
+
 ### Image transfer path
 
 `imageInput` selects how the bitmap reaches the SDK, for A/B diagnosis only:
@@ -74,8 +96,7 @@ The app scans **all formats by default**. PDF417-only is opt-in:
 | `uiImage` (default) | `captureFromImage(UIImage)` — SDK does its own conversion |
 | `bgrBytes` | app packs a BGRA→BGR matrix and calls `captureFromBuffer(ImageData)` |
 
-Both paths score 69/88 on the stock template, so the iOS-desktop gap is not a
-transfer-path problem.
+Both paths score the same, so the platform gap is not a transfer-path problem.
 
 ## Reproduce
 
@@ -84,9 +105,8 @@ python3 download_dataset.py --project PDF417 --output dataset   # add --proxy ht
 # Build BarcodeBenchmark.xcworkspace in Release on a physical iPhone.
 iproxy -u <UDID> 8080:8080
 python3 run_benchmark.py --dbr-profile default    --output results_default
-python3 run_benchmark.py --dbr-profile full       --output results_full
-python3 run_benchmark.py --dbr-profile pyTemplate --output results_pytemplate
-# Restart the app between configurations: switching templates needs a fresh stock preset.
+python3 run_benchmark.py --dbr-profile pyTemplate --output results_template
+python3 run_benchmark.py --dbr-profile pyNeural   --output results_tuned
 python3 make_charts.py --images-dir <codepool>/img/2021/pdf417_benchmark
 ```
 
