@@ -14,9 +14,13 @@ import json
 import math
 from pathlib import Path
 
-ENGINES = [("Dynamsoft tuned", "tuned"), ("Dynamsoft default", "default"),
-           ("MLKit", "mlkit"), ("ZXingCPP", "zxingcpp"),
-           ("AppleVision", "vision")]
+ENGINES = [("Dynamsoft (tuned)", "tuned"), ("Dynamsoft (default)", "default"),
+           ("Google ML Kit", "mlkit"), ("ZXing-CPP", "zxingcpp"),
+           ("Apple Vision", "vision")]
+# Distinct hues per engine. The two Dynamsoft bars share the blue family because
+# they are the same SDK measured in two configurations; the other three use
+# clearly separate hues so the five bars stay readable in grayscale/print too.
+COLORS = ["#1B6AC9", "#83B9EC", "#F0A63A", "#8B6FD1", "#17998F"]
 PLOT_LEFT, PLOT_RIGHT = 94.1, 846.9
 STEP = (PLOT_RIGHT - PLOT_LEFT) / len(ENGINES)
 X_CENTERS = [PLOT_LEFT + STEP * (i + 0.5) for i in range(len(ENGINES))]
@@ -32,7 +36,7 @@ def svg_header() -> str:
     return ('<svg width="941" height="400" xmlns="http://www.w3.org/2000/svg" '
             'xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" '
             'baseProfile="full" viewBox="0 0 941 400">\n'
-            '<rect width="941" height="400" x="0" y="0" id="0" fill="none"></rect>\n')
+            '<rect width="941" height="400" x="0" y="0" id="0" fill="#ffffff"></rect>\n')
 
 
 def grid(ymax: float, steps: int) -> str:
@@ -59,14 +63,14 @@ def bars(values: list[float], ymax: float, labels: list[str], title: str) -> str
     out = []
     for i, v in enumerate(values):
         h = v / ymax * PLOT_H
-        color = "#3b5bdb" if i == 0 else "#5470c6"
         out.append(f'<path d="M{BAR_LEFT[i]:.3f} 330l{BAR_W:.3f} 0l0 -{h:g}l-{BAR_W:.3f} 0Z" '
-                   f'fill="{color}"></path>')
+                   f'fill="{COLORS[i]}"></path>')
     for i, (label, v) in enumerate(zip(labels, values)):
         h = v / ymax * PLOT_H
-        xoff = -len(label) * 3.45
-        out.append(f'<text dominant-baseline="central" text-anchor="start" style="{LABEL_FONT}" '
-                   f'x="{xoff:.4f}" y="-6" transform="translate({X_CENTERS[i]:g} {BASE_Y - h - 5:g})" '
+        weight = ';font-weight:bold' if i == 0 else ''
+        out.append(f'<text dominant-baseline="central" text-anchor="middle" '
+                   f'style="{LABEL_FONT}{weight}" '
+                   f'x="0" y="-6" transform="translate({X_CENTERS[i]:g} {BASE_Y - h - 5:g})" '
                    f'fill="#333" stroke="rgb(255,255,255)" stroke-width="2" paint-order="stroke" '
                    f'stroke-miterlimit="2">{label}</text>')
     out.append('<path d="M-65.0205 -5l130.041 0l0 28l-130.041 0Z" transform="translate(470.5 5)" '
@@ -75,6 +79,10 @@ def bars(values: list[float], ymax: float, labels: list[str], title: str) -> str
                f'style="font-size:18px;font-family:Microsoft YaHei;font-weight:bold;" '
                f'xml:space="preserve" y="9" transform="translate(470.5 5)" '
                f'fill="#464646">{title}</text>')
+    out.append('<text dominant-baseline="central" text-anchor="middle" '
+               'style="font-size:11px;font-family:Microsoft YaHei;" '
+               'transform="translate(470.5 378)" fill="#8A9099">'
+               'iPhone 13 &#183; 78 images &#183; 88 PDF417 codes &#183; Release build</text>')
     return "\n".join(out) + "\n"
 
 
@@ -102,12 +110,15 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     rate_labels = [f"{v:.2f}%" for v in rates]
-    rate_svg = svg_header() + grid(100, 5) + bars(rates, 100, rate_labels, "Reading Rate") + "</svg>\n"
+    rate_svg = (svg_header() + grid(100, 5)
+                + bars(rates, 100, rate_labels, "PDF417 Reading Rate (%)") + "</svg>\n")
     (out_dir / "reading_rate_barcodes.svg").write_text(rate_svg)
 
     ymax = math.ceil(max(times) / 50) * 50
     time_labels = [f"{v:.2f}ms" for v in times]
-    time_svg = svg_header() + grid(ymax, 5) + bars(times, ymax, time_labels, "Average Time") + "</svg>\n"
+    time_svg = (svg_header() + grid(ymax, 5)
+                + bars(times, ymax, time_labels, "PDF417 Average Decode Time (ms)")
+                + "</svg>\n")
     (out_dir / "average_time.svg").write_text(time_svg)
 
     print(f"reading_rate_barcodes.svg: {rate_labels}")
