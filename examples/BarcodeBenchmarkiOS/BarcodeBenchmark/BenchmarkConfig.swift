@@ -63,6 +63,98 @@ class BenchmarkConfig {
         case bgrBytes = "bgrBytes"
     }
 
+    /// The complete `ReadBarcodes_Default` chain exported verbatim from the
+    /// desktop Python package (`Templates/DBR-PresetTemplates.json` in
+    /// dynamsoft_capture_vision_bundle 3.6.5000), trimmed to the templates the
+    /// default preset references. Nothing inside is modified.
+    ///
+    /// It differs from the iOS mobile preset in ways that matter:
+    ///   * an ST_REGION_PREDETECTION section (SST_PREDETECT_REGIONS)
+    ///   * SST_LOCALIZE_BARCODES in addition to candidate localization
+    ///   * SST_RESIST_DEFORMATION / SST_COMPLEMENT_BARCODE / SST_SCALE_BARCODE_IMAGE
+    ///     before decoding
+    ///   * SST_DETECT_TEXT_ZONES + SST_REMOVE_TEXT_ZONES_FROM_BINARY image stages
+    ///   * MirrorMode MM_BOTH on the 2D format set
+    static let pythonDefaultTemplateJSON: String = """
+    {
+      "CaptureVisionTemplates": [
+        {
+          "Name": "ReadBarcodes_Default",
+          "ImageROIProcessingNameArray": ["roi-read-barcodes"]
+        }
+      ],
+      "TargetROIDefOptions": [
+        {
+          "Name": "roi-read-barcodes",
+          "TaskSettingNameArray": ["task-read-barcodes"]
+        }
+      ],
+      "BarcodeReaderTaskSettingOptions": [
+        {
+          "Name": "task-read-barcodes",
+          "ExpectedBarcodesCount": 0,
+          "BarcodeFormatIds": ["BF_DEFAULT"],
+          "BarcodeFormatSpecificationNameArray": ["bfs1", "bfs2"],
+          "SectionArray": [
+            {
+              "Section": "ST_REGION_PREDETECTION",
+              "ImageParameterName": "ip-read-barcodes",
+              "StageArray": [
+                { "Stage": "SST_PREDETECT_REGIONS" }
+              ]
+            },
+            {
+              "Section": "ST_BARCODE_LOCALIZATION",
+              "ImageParameterName": "ip-read-barcodes",
+              "StageArray": [
+                { "Stage": "SST_LOCALIZE_CANDIDATE_BARCODES" },
+                { "Stage": "SST_LOCALIZE_BARCODES" }
+              ]
+            },
+            {
+              "Section": "ST_BARCODE_DECODING",
+              "ImageParameterName": "ip-read-barcodes",
+              "StageArray": [
+                { "Stage": "SST_RESIST_DEFORMATION" },
+                { "Stage": "SST_COMPLEMENT_BARCODE" },
+                { "Stage": "SST_SCALE_BARCODE_IMAGE" },
+                { "Stage": "SST_DECODE_BARCODES" }
+              ]
+            }
+          ]
+        }
+      ],
+      "BarcodeFormatSpecificationOptions": [
+        {
+          "Name": "bfs1",
+          "BarcodeFormatIds": ["BF_PDF417", "BF_QR_CODE", "BF_DATAMATRIX", "BF_AZTEC",
+                               "BF_MICRO_QR", "BF_MICRO_PDF417", "BF_DOTCODE"],
+          "MirrorMode": "MM_BOTH"
+        },
+        {
+          "Name": "bfs2",
+          "BarcodeFormatIds": ["BF_ALL"],
+          "MirrorMode": "MM_NORMAL"
+        }
+      ],
+      "ImageParameterOptions": [
+        {
+          "Name": "ip-read-barcodes",
+          "ApplicableStages": [
+            {
+              "Stage": "SST_DETECT_TEXT_ZONES",
+              "TextDetectionMode": { "Mode": "TTDM_LINE", "Direction": "UNKNOWN", "Sensitivity": 3 }
+            },
+            {
+              "Stage": "SST_REMOVE_TEXT_ZONES_FROM_BINARY",
+              "IfEraseTextZone": 1
+            }
+          ]
+        }
+      ]
+    }
+    """
+
     /// Longest-side cap applied by `ReadBarcodes_Default` through the template
     /// parameter `scaleDownThreshold`. Kept as a named constant so the tuned
     /// profiles and the article describe the same number.
@@ -168,11 +260,16 @@ class BenchmarkConfig {
         /// Scaling is still the SDK's `scaleDownThreshold`.
         case pdf417Tuned   = "pdf417Tuned"
 
+        /// Loads the desktop Python `ReadBarcodes_Default` chain verbatim, so
+        /// the only variable left between platforms is the SDK build itself.
+        case pyTemplate    = "pyTemplate"
+
         var usesPDF417Template: Bool { self == .pdf417Tuned }
+        var usesPythonTemplate: Bool { self == .pyTemplate }
 
         var localizationModes: [Int] {
             switch self {
-            case .full, .full2300, .pdf417Tuned:
+            case .full, .full2300, .pdf417Tuned, .pyTemplate:
                 return [2, 8, 4, 16, 512, 32, 128, -1]
             case .noNeural, .noNeural2300:
                 return [2, 8, 4, 16, 32, 128, -1, -1]
@@ -190,7 +287,7 @@ class BenchmarkConfig {
             switch self {
             case .full, .noNeural, .neuralOnly:
                 return 99999
-            case .full2300, .noNeural2300, .defaultPreset, .pdf417Tuned:
+            case .full2300, .noNeural2300, .defaultPreset, .pdf417Tuned, .pyTemplate:
                 return defaultScaleDownThreshold
             }
         }

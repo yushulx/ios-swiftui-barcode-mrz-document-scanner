@@ -9,11 +9,11 @@ iPhone 13, iOS 26.5.2, Release build:
 
 | SDK | Detected / 88 | Reading Rate | Avg time (ms/image) |
 |---|---:|---:|---:|
-| Dynamsoft Barcode Reader (tuned) | 80 | **90.91%** | 221.9 |
-| Apple Vision | 82 | 93.18% | **33.9** |
-| Dynamsoft Barcode Reader (default) | 69 | 78.41% | 212.1 |
-| Google ML Kit | 56 | 63.64% | 83.7 |
-| ZXing-CPP | 50 | 56.82% | 148.4 |
+| Dynamsoft Barcode Reader (desktop preset) | 77 | **87.50%** | 194.4 |
+| Apple Vision | 82 | 93.18% | **33.6** |
+| Dynamsoft Barcode Reader (default) | 69 | 78.41% | 208.7 |
+| Google ML Kit | 56 | 63.64% | 74.0 |
+| ZXing-CPP | 50 | 56.82% | 144.9 |
 
 Desktop Python, same SDK and template, for reference:
 
@@ -43,11 +43,13 @@ own `scaleDownThreshold` template parameter.
 | `full` | `localizationModes [2,8,4,16,512,32,128,-1]`, `scaleDownThreshold=99999` |
 | `full2300` | full localization, `scaleDownThreshold=2300` |
 | `pdf417Tuned` | dedicated `task-pdf-417` template: `PDF417Localization` Core ML model + 3 deblur passes |
+| `pyTemplate` | desktop `ReadBarcodes_Default` from `templates/DBR-PresetTemplates.json`, loaded verbatim |
 
 `512` is the neural-network localizer; `99999` keeps full resolution. Pass the
 profile with `--dbr-profile`; the app switches it at runtime.
 
-Measured effect of each setting (iOS): stock 69 → `full2300` 77 → `full` 80 codes.
+Measured effect of each setting (iOS): stock 69 → `full2300` 77 → `full` 77 → `pyTemplate` 77 codes.
+`pyTemplate` loads the desktop preset verbatim and reaches the same 77 codes as hand-tuning.
 On desktop the same direction holds: stock 78 → `scaleDownThreshold=99999` only 82
 → both 83 codes. Pre-resizing the image yourself makes both platforms worse.
 
@@ -81,8 +83,10 @@ transfer-path problem.
 python3 download_dataset.py --project PDF417 --output dataset   # add --proxy http://127.0.0.1:7897 if needed
 # Build BarcodeBenchmark.xcworkspace in Release on a physical iPhone.
 iproxy -u <UDID> 8080:8080
-python3 run_benchmark.py --host 127.0.0.1 --port 8080 --dbr-profile default --output results_default
-python3 run_benchmark.py --host 127.0.0.1 --port 8080 --dbr-profile full    --output results_full
+python3 run_benchmark.py --dbr-profile default    --output results_default
+python3 run_benchmark.py --dbr-profile full       --output results_full
+python3 run_benchmark.py --dbr-profile pyTemplate --output results_pytemplate
+# Restart the app between configurations: switching templates needs a fresh stock preset.
 python3 make_charts.py --images-dir <codepool>/img/2021/pdf417_benchmark
 ```
 

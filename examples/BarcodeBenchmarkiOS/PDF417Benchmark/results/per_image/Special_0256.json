@@ -3,7 +3,7 @@
   "height": 3545,
   "dynamsoft": {
     "count": 1,
-    "timeMs": 185.5,
+    "timeMs": 195.4,
     "barcodes": [
       {
         "format": "PDF417",
@@ -13,7 +13,7 @@
   },
   "mlkit": {
     "count": 1,
-    "timeMs": 82.9,
+    "timeMs": 82.6,
     "barcodes": [
       {
         "format": "PDF417",
@@ -23,7 +23,7 @@
   },
   "vision": {
     "count": 1,
-    "timeMs": 34.1,
+    "timeMs": 34.0,
     "barcodes": [
       {
         "format": "PDF417",
@@ -33,7 +33,7 @@
   },
   "zxingcpp": {
     "count": 0,
-    "timeMs": 185.4,
+    "timeMs": 180.1,
     "barcodes": []
   },
   "fileName": "Special_0256.jpg"

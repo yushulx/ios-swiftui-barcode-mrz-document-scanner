@@ -3,22 +3,22 @@
   "height": 2000,
   "dynamsoft": {
     "count": 0,
-    "timeMs": 346.3,
+    "timeMs": 333.9,
     "barcodes": []
   },
   "mlkit": {
     "count": 0,
-    "timeMs": 37.4,
+    "timeMs": 36.9,
     "barcodes": []
   },
   "vision": {
     "count": 0,
-    "timeMs": 56.1,
+    "timeMs": 56.6,
     "barcodes": []
   },
   "zxingcpp": {
     "count": 0,
-    "timeMs": 176.0,
+    "timeMs": 171.9,
     "barcodes": []
   },
   "fileName": "Excise_stamp_0022.jpg"

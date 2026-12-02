@@ -3,7 +3,7 @@
   "height": 3545,
   "dynamsoft": {
     "count": 1,
-    "timeMs": 169.0,
+    "timeMs": 148.4,
     "barcodes": [
       {
         "format": "PDF417",
@@ -13,7 +13,7 @@
   },
   "mlkit": {
     "count": 1,
-    "timeMs": 75.9,
+    "timeMs": 117.3,
     "barcodes": [
       {
         "format": "PDF417",
@@ -33,7 +33,7 @@
   },
   "zxingcpp": {
     "count": 0,
-    "timeMs": 206.3,
+    "timeMs": 205.7,
     "barcodes": []
   },
   "fileName": "Special_0281.jpg"

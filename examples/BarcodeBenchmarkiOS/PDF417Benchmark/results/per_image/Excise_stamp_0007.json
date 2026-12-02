@@ -3,7 +3,7 @@
   "height": 600,
   "dynamsoft": {
     "count": 1,
-    "timeMs": 22.2,
+    "timeMs": 24.4,
     "barcodes": [
       {
         "format": "PDF417",
@@ -13,12 +13,12 @@
   },
   "mlkit": {
     "count": 0,
-    "timeMs": 19.9,
+    "timeMs": 20.7,
     "barcodes": []
   },
   "vision": {
     "count": 1,
-    "timeMs": 26.4,
+    "timeMs": 21.4,
     "barcodes": [
       {
         "format": "PDF417",

@@ -3,7 +3,7 @@
   "height": 1200,
   "dynamsoft": {
     "count": 1,
-    "timeMs": 37.3,
+    "timeMs": 34.4,
     "barcodes": [
       {
         "format": "PDF417",
@@ -13,12 +13,12 @@
   },
   "mlkit": {
     "count": 0,
-    "timeMs": 14.9,
+    "timeMs": 14.7,
     "barcodes": []
   },
   "vision": {
     "count": 1,
-    "timeMs": 18.4,
+    "timeMs": 20.4,
     "barcodes": [
       {
         "format": "PDF417",
@@ -28,7 +28,7 @@
   },
   "zxingcpp": {
     "count": 0,
-    "timeMs": 41.8,
+    "timeMs": 39.8,
     "barcodes": []
   },
   "fileName": "Special_0102.jpg"

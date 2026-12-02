@@ -3,7 +3,7 @@
   "height": 1200,
   "dynamsoft": {
     "count": 1,
-    "timeMs": 48.2,
+    "timeMs": 48.9,
     "barcodes": [
       {
         "format": "PDF417",
@@ -18,7 +18,7 @@
   },
   "vision": {
     "count": 1,
-    "timeMs": 18.9,
+    "timeMs": 20.2,
     "barcodes": [
       {
         "format": "PDF417",
@@ -28,7 +28,7 @@
   },
   "zxingcpp": {
     "count": 1,
-    "timeMs": 46.0,
+    "timeMs": 44.2,
     "barcodes": [
       {
         "format": "PDF_417",

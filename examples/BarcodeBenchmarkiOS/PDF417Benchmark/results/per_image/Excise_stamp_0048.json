@@ -3,7 +3,7 @@
   "height": 3552,
   "dynamsoft": {
     "count": 1,
-    "timeMs": 179.2,
+    "timeMs": 175.5,
     "barcodes": [
       {
         "format": "PDF417",
@@ -23,12 +23,12 @@
   },
   "vision": {
     "count": 0,
-    "timeMs": 88.6,
+    "timeMs": 91.0,
     "barcodes": []
   },
   "zxingcpp": {
     "count": 0,
-    "timeMs": 165.0,
+    "timeMs": 162.0,
     "barcodes": []
   },
   "fileName": "Excise_stamp_0048.jpg"

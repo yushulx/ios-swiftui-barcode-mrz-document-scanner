@@ -2,23 +2,18 @@
   "width": 3552,
   "height": 2000,
   "dynamsoft": {
-    "count": 1,
-    "timeMs": 482.2,
-    "barcodes": [
-      {
-        "format": "PDF417",
-        "text": "22N000004CVF7RE1VM30CAK71024006070780JK34XFGTLMM1TRNSBX6XCT5CBDVNRLQ"
-      }
-    ]
+    "count": 0,
+    "timeMs": 265.7,
+    "barcodes": []
   },
   "mlkit": {
     "count": 0,
-    "timeMs": 62.3,
+    "timeMs": 36.5,
     "barcodes": []
   },
   "vision": {
     "count": 1,
-    "timeMs": 31.5,
+    "timeMs": 31.1,
     "barcodes": [
       {
         "format": "PDF417",
@@ -28,7 +23,7 @@
   },
   "zxingcpp": {
     "count": 1,
-    "timeMs": 192.1,
+    "timeMs": 189.8,
     "barcodes": [
       {
         "format": "PDF_417",

@@ -5,9 +5,13 @@
     "dynamsoftLicense": "valid",
     "mlkit": true,
     "vision": true,
-    "zxingcpp": true
+    "zxingcpp": true,
+    "defaultMode": "allFormats",
+    "trigger": "benchmarkMode=pdf417",
+    "dbrProfile": "full",
+    "dbrSettings": "initial"
   },
   "host": "127.0.0.1",
   "port": 8080,
-  "started_at": "2026-12-02 13:04:45"
+  "started_at": "2026-12-02 16:42:57"
 }

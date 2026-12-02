@@ -3,7 +3,7 @@
   "height": 2000,
   "dynamsoft": {
     "count": 1,
-    "timeMs": 259.1,
+    "timeMs": 256.9,
     "barcodes": [
       {
         "format": "PDF417",
@@ -13,12 +13,12 @@
   },
   "mlkit": {
     "count": 0,
-    "timeMs": 36.7,
+    "timeMs": 37.0,
     "barcodes": []
   },
   "vision": {
     "count": 1,
-    "timeMs": 29.0,
+    "timeMs": 26.7,
     "barcodes": [
       {
         "format": "PDF417",
@@ -28,7 +28,7 @@
   },
   "zxingcpp": {
     "count": 0,
-    "timeMs": 178.9,
+    "timeMs": 177.0,
     "barcodes": []
   },
   "fileName": "Excise_stamp_0037.jpg"

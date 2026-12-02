@@ -3,7 +3,7 @@
   "height": 2420,
   "dynamsoft": {
     "count": 1,
-    "timeMs": 61.7,
+    "timeMs": 61.6,
     "barcodes": [
       {
         "format": "PDF417",
@@ -23,7 +23,7 @@
   },
   "vision": {
     "count": 1,
-    "timeMs": 17.5,
+    "timeMs": 18.4,
     "barcodes": [
       {
         "format": "PDF417",
@@ -33,7 +33,7 @@
   },
   "zxingcpp": {
     "count": 0,
-    "timeMs": 50.1,
+    "timeMs": 49.8,
     "barcodes": []
   },
   "fileName": "Special_0270.jpg"

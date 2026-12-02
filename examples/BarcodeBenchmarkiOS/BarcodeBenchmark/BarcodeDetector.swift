@@ -87,6 +87,14 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
             return false
         }
         do {
+            if profile.usesPythonTemplate {
+                // Load the desktop chain verbatim. No settings are layered on top,
+                // so the only remaining variable versus Python is the SDK build.
+                _ = try cvr.initSettings(BenchmarkConfig.pythonDefaultTemplateJSON)
+                activeSettingsDescription = "template=python ReadBarcodes_Default (verbatim)"
+                activeProfile = profile
+                return true
+            }
             if profile.usesPDF417Template {
                 // Load the PDF417-specialised template. Its own SST_SCALE_IMAGE
                 // stage does the downscaling at `scaleDownThreshold`, so the
@@ -98,9 +106,14 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
                 activeProfile = profile
                 return true
             }
-            // Switching away from the specialised template: re-init the stock one.
-            if activeProfile.usesPDF417Template {
+            // Leaving any custom template (PDF417-specialised or the Python chain)
+            // MUST reload the stock mobile preset first. `updateSettings` only
+            // patches the template that is currently loaded, so without this the
+            // stock profile would silently keep running the previous chain - which
+            // is exactly how a "default" run can report a tuned number.
+            if activeProfile.usesPDF417Template || activeProfile.usesPythonTemplate {
                 _ = try cvr.initSettingsFromFile("dcv-mobile-templates.json")
+                activeSettingsDescription = "reset to stock dcv-mobile-templates.json"
             }
             let settings = try cvr.getSimplifiedSettings("ReadBarcodes_Default")
             settings.barcodeSettings?.barcodeFormatIds =
@@ -189,10 +202,12 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
                          stride: UInt(stride), format: .BGR888, orientation: 0, tag: nil)
     }
 
-    /// `ReadBarcodes_Default` for every profile except `pdf417Tuned`, which
-    /// loads the PDF417-specialised template once in `applyProfile`.
+    /// `ReadBarcodes_Default` for every profile except the ones that load their
+    /// own template in `applyProfile`.
     private var activeTemplateName: String {
-        activeProfile.usesPDF417Template ? "ReadPDF417_Tuned" : "ReadBarcodes_Default"
+        if activeProfile.usesPDF417Template { return "ReadPDF417_Tuned" }
+        // The Python chain also names its capture template ReadBarcodes_Default.
+        return "ReadBarcodes_Default"
     }
 
     func detectBarcodes(in pixelBuffer: CVPixelBuffer) async throws -> [BarcodeInfo] {
