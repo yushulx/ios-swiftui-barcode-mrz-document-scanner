@@ -10,14 +10,9 @@
       "returned_codes": 83,
       "reading_rate_pct": 94.32,
       "avg_time_ms": 86.0
-    },
-    "pyReadRate": {
-      "returned_codes": 83,
-      "reading_rate_pct": 94.32,
-      "avg_time_ms": 384.7
     }
   },
-  "protocol": "reading rate = returned PDF417 results / 88 ground-truth codes. Images uploaded exactly as stored; no caller-side resize. Each iOS configuration starts from a freshly constructed CaptureVisionRouter so no template state carries over.",
+  "protocol": "reading rate = returned PDF417 results / 88 ground-truth codes. Images uploaded exactly as stored; no caller-side resize. Each iOS configuration starts from a freshly constructed CaptureVisionRouter so no template state carries over. Desktop numbers are quoted in the article text.",
   "dataset": {
     "images": 78,
     "pdf417_codes": 88
@@ -47,11 +42,6 @@
       "returned_codes": 83,
       "reading_rate_pct": 94.32,
       "avg_time_ms": 196.93
-    },
-    "pyReadRate": {
-      "returned_codes": 83,
-      "reading_rate_pct": 94.32,
-      "avg_time_ms": 639.52
     },
     "vision": {
       "label": "Apple Vision",

@@ -155,112 +155,6 @@ class BenchmarkConfig {
     }
     """
 
-    /// `ReadBarcodes_ReadRateFirst` exported verbatim from the desktop Python
-    /// package. This is the preset the desktop 94.32% run uses: it adds inverted
-    /// grayscale transformation, `SST_SCALE_IMAGE` on the shorter edge, and
-    /// `ExpectedBarcodesCount: 999` so every symbol on the page is reported.
-    static let pythonReadRateTemplateJSON: String = """
-    {
-      "CaptureVisionTemplates": [
-        {
-          "Name": "ReadBarcodes_ReadRateFirst",
-          "ImageROIProcessingNameArray": ["roi-read-barcodes-read-rate"],
-          "Timeout": 100000
-        }
-      ],
-      "TargetROIDefOptions": [
-        {
-          "Name": "roi-read-barcodes-read-rate",
-          "TaskSettingNameArray": ["task-read-barcodes-read-rate"]
-        }
-      ],
-      "BarcodeReaderTaskSettingOptions": [
-        {
-          "Name": "task-read-barcodes-read-rate",
-          "ExpectedBarcodesCount": 999,
-          "BarcodeFormatIds": ["BF_DEFAULT"],
-          "BarcodeFormatSpecificationNameArray": ["bfs1-read-rate-first", "bfs2-read-rate-first"],
-          "SectionArray": [
-            {
-              "Section": "ST_REGION_PREDETECTION",
-              "ImageParameterName": "ip-read-barcodes-read-rate",
-              "StageArray": [
-                { "Stage": "SST_PREDETECT_REGIONS" }
-              ]
-            },
-            {
-              "Section": "ST_BARCODE_LOCALIZATION",
-              "ImageParameterName": "ip-read-barcodes-read-rate",
-              "StageArray": [
-                {
-                  "Stage": "SST_LOCALIZE_CANDIDATE_BARCODES",
-                  "LocalizationModes": [
-                    { "Mode": "LM_CONNECTED_BLOCKS" },
-                    { "Mode": "LM_LINES" },
-                    { "Mode": "LM_STATISTICS" }
-                  ]
-                },
-                { "Stage": "SST_LOCALIZE_BARCODES" }
-              ]
-            },
-            {
-              "Section": "ST_BARCODE_DECODING",
-              "ImageParameterName": "ip-read-barcodes-read-rate",
-              "StageArray": [
-                { "Stage": "SST_RESIST_DEFORMATION" },
-                { "Stage": "SST_COMPLEMENT_BARCODE" },
-                { "Stage": "SST_SCALE_BARCODE_IMAGE" },
-                { "Stage": "SST_DECODE_BARCODES" }
-              ]
-            }
-          ]
-        }
-      ],
-      "BarcodeFormatSpecificationOptions": [
-        {
-          "Name": "bfs1-read-rate-first",
-          "BarcodeFormatIds": ["BF_PDF417", "BF_QR_CODE", "BF_DATAMATRIX", "BF_AZTEC",
-                               "BF_MICRO_QR", "BF_MICRO_PDF417", "BF_DOTCODE"],
-          "MirrorMode": "MM_BOTH"
-        },
-        {
-          "Name": "bfs2-read-rate-first",
-          "BarcodeFormatIds": ["BF_ALL"],
-          "MirrorMode": "MM_NORMAL"
-        }
-      ],
-      "ImageParameterOptions": [
-        {
-          "Name": "ip-read-barcodes-read-rate",
-          "ApplicableStages": [
-            {
-              "Stage": "SST_DETECT_TEXT_ZONES",
-              "TextDetectionMode": { "Mode": "TTDM_LINE", "Direction": "UNKNOWN", "Sensitivity": 3 }
-            },
-            {
-              "Stage": "SST_REMOVE_TEXT_ZONES_FROM_BINARY",
-              "IfEraseTextZone": 1
-            },
-            {
-              "Stage": "SST_TRANSFORM_GRAYSCALE",
-              "GrayscaleTransformationModes": [
-                { "Mode": "GTM_ORIGINAL" },
-                { "Mode": "GTM_INVERTED" }
-              ]
-            },
-            {
-              "Stage": "SST_SCALE_IMAGE",
-              "ImageScaleSetting": {
-                "ScaleType": "ST_SCALE_DOWN",
-                "ReferenceEdge": "RE_SHORTER_EDGE",
-                "EdgeLengthThreshold": 100000
-              }
-            }
-          ]
-        }
-      ]
-    }
-    """
 
     /// The desktop `ReadBarcodes_Default` chain with an explicit localization
     /// mode list added to its candidate-localization stage.
@@ -269,7 +163,7 @@ class BenchmarkConfig {
     /// `LocalizationModes` field, so the SDK picks its internal defaults. This
     /// variant pins the list explicitly and puts the PDF417 neural-network
     /// localizer first, keeping the desktop chain's pre-detection / deformation /
-    /// barcode-scaling stages while staying far cheaper than ReadRateFirst.
+    /// barcode-scaling stages without the cost of a full inverted re-scan.
     static func pythonDefaultNeuralTemplateJSON(modes: [Int]) -> String {
         let modeJSON = modes.enumerated().map { idx, m -> String in
             if m == 512 {
@@ -482,23 +376,19 @@ class BenchmarkConfig {
         /// the only variable left between platforms is the SDK build itself.
         case pyTemplate    = "pyTemplate"
 
-        /// Loads the desktop Python `ReadBarcodes_ReadRateFirst` preset verbatim.
-        /// This is the preset behind the desktop 94.32% figure.
-        case pyReadRate    = "pyReadRate"
-
         /// Desktop `ReadBarcodes_Default` with the localization mode list pinned
         /// explicitly, neural-network localizer first. Keeps the desktop chain
-        /// without paying ReadRateFirst's inverted-image and full-rescan cost.
+        /// without paying for a full inverted-image re-scan.
         case pyNeural      = "pyNeural"
 
         var usesPDF417Template: Bool { self == .pdf417Tuned }
         var usesPythonTemplate: Bool {
-            self == .pyTemplate || self == .pyReadRate || self == .pyNeural
+            self == .pyTemplate || self == .pyNeural
         }
 
         var localizationModes: [Int] {
             switch self {
-            case .full, .full2300, .pdf417Tuned, .pyTemplate, .pyReadRate, .pyNeural:
+            case .full, .full2300, .pdf417Tuned, .pyTemplate, .pyNeural:
                 return [2, 8, 4, 16, 512, 32, 128, -1]
             case .noNeural, .noNeural2300:
                 return [2, 8, 4, 16, 32, 128, -1, -1]
@@ -516,7 +406,7 @@ class BenchmarkConfig {
             switch self {
             case .full, .noNeural, .neuralOnly:
                 return 99999
-            case .full2300, .noNeural2300, .defaultPreset, .pdf417Tuned, .pyTemplate, .pyReadRate:
+            case .full2300, .noNeural2300, .defaultPreset, .pdf417Tuned, .pyTemplate:
                 return defaultScaleDownThreshold
             case .pyNeural:
                 // Matches the desktop 94.32% variant: SDK downscaling disabled.

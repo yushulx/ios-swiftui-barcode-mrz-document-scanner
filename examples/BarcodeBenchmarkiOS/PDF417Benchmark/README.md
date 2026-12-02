@@ -21,7 +21,6 @@ Desktop Python, same template and settings, for reference:
 |---|---:|---:|---:|
 | Desktop template + localization + `thr=99999` | 83 | **94.32%** | 86.0 |
 | Desktop template as shipped | 78 | 88.64% | 76.6 |
-| `ReadRateFirst` preset | 83 | 94.32% | 384.7 |
 
 Reading rate = returned PDF417 results / 88 ground-truth codes. Raw records are
 in `results/`, the cross-platform matrix in `results/platform_matrix.json`.
@@ -58,13 +57,10 @@ Load the desktop template from `templates/` when decoding still images.
 | `default` | iOS camera-tuned `ReadBarcodes_Default`, unchanged |
 | `pyTemplate` | desktop `ReadBarcodes_Default` (`templates/DBR-Default.json`), verbatim |
 | `pyNeural` | desktop template + explicit localization list + `scaleDownThreshold=99999` — **best result** |
-| `pyReadRate` | desktop `ReadBarcodes_ReadRateFirst` (`templates/DBR-ReadRateFirst.json`), verbatim |
 | `full` | iOS template + 8-mode localization + `thr=99999` |
 | `full2300` | iOS template + 8-mode localization + `thr=2300` |
 
 Progression on device: `default` 69 → `pyTemplate` 77 → `full` 80 → `pyNeural` 83 codes.
-`pyReadRate` also reaches 83 but costs 639.5 ms against 196.9 ms, so the
-localization list is the better trade.
 
 ### Symbology mode
 

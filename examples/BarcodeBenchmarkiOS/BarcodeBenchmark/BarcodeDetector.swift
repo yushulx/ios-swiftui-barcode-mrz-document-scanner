@@ -93,9 +93,6 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
                 let json: String
                 var desc: String
                 switch profile {
-                case .pyReadRate:
-                    json = BenchmarkConfig.pythonReadRateTemplateJSON
-                    desc = "template=python ReadBarcodes_ReadRateFirst (verbatim)"
                 case .pyNeural:
                     // Desktop chain + pinned localization list. `scaleDownThreshold`
                     // is applied afterwards via the simplified settings so the
@@ -234,7 +231,6 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
     /// own template in `applyProfile`.
     private var activeTemplateName: String {
         if activeProfile.usesPDF417Template { return "ReadPDF417_Tuned" }
-        if activeProfile == .pyReadRate { return "ReadBarcodes_ReadRateFirst" }
         // The Python default chain also names its capture template ReadBarcodes_Default.
         return "ReadBarcodes_Default"
     }

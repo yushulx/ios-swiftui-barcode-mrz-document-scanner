@@ -1,10 +1,9 @@
 """Regenerate the two article bar charts (941 x 400).
 
-Seven bars: the two Dynamsoft configurations measured on the iPhone 13, the two
-Dynamsoft configurations measured on desktop Python, and the other three SDKs
-on the iPhone. Keeps the ECharts-style geometry so the article layout does not
-shift. Desktop bars are drawn with a light hatch so the platform is visible at a
-glance without relying on colour alone.
+Five bars, all measured on the iPhone 13: the tuned and default Dynamsoft
+configurations from results/platform_matrix.json, plus ML Kit, ZXing-CPP and
+Apple Vision from results/summary.json. Desktop numbers are quoted in the
+article text, not plotted. Keeps the ECharts-style geometry.
 
 Usage:
     python3 make_charts.py --images-dir /path/to/codepool/img/2021/pdf417_benchmark
@@ -16,27 +15,23 @@ import json
 import math
 from pathlib import Path
 
-# (axis label, source, key, hatched)
+# (axis label, source, key, reserved)
 #   ("ios", key)     -> results/platform_matrix.json ["ios"][key]
 #   ("desktop", key) -> results/platform_matrix.json ["desktop"][key]
 #   ("summary", key) -> results/summary.json ["engines"][key]
 ENGINES = [
-    ("Dynamsoft (tuned)",    "ios",     "pyNeural", False),
-    ("Dynamsoft (default)",  "ios",     "baseline", False),
-    ("Dynamsoft (tuned)",    "desktop", "pyNeural", True),
-    ("Dynamsoft (default)",  "desktop", "baseline", True),
-    ("Google ML Kit",        "summary", "mlkit",    False),
-    ("ZXing-CPP",            "summary", "zxingcpp", False),
-    ("Apple Vision",         "summary", "vision",   False),
+    ("Dynamsoft (tuned)",   "ios",     "pyNeural", False),
+    ("Dynamsoft (default)", "ios",     "baseline", False),
+    ("Google ML Kit",       "summary", "mlkit",    False),
+    ("ZXing-CPP",           "summary", "zxingcpp", False),
+    ("Apple Vision",        "summary", "vision",   False),
 ]
-# Same SDK keeps the same hue; the hatch marks the desktop measurement.
-# The other engines use clearly separate hues so the bars stay readable in print.
-COLORS = ["#1B6AC9", "#83B9EC", "#1B6AC9", "#83B9EC",
-          "#F0A63A", "#8B6FD1", "#17998F"]
+# Distinct hues per engine so the bars stay readable in print and grayscale.
+COLORS = ["#1B6AC9", "#83B9EC", "#F0A63A", "#8B6FD1", "#17998F"]
 PLOT_LEFT, PLOT_RIGHT = 94.1, 846.9
 STEP = (PLOT_RIGHT - PLOT_LEFT) / len(ENGINES)
 X_CENTERS = [PLOT_LEFT + STEP * (i + 0.5) for i in range(len(ENGINES))]
-BAR_W = STEP * 0.62
+BAR_W = STEP * 0.55
 BAR_LEFT = [x - BAR_W / 2 for x in X_CENTERS]
 BASE_Y = 330.0
 PLOT_H = 270.0
@@ -50,11 +45,6 @@ def svg_header() -> str:
     return ('<svg width="941" height="400" xmlns="http://www.w3.org/2000/svg" '
             'xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" '
             'baseProfile="full" viewBox="0 0 941 400">\n'
-            '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" '
-            'patternTransform="rotate(45)">'
-            '<rect width="6" height="6" fill="#ffffff" fill-opacity="0.55"></rect>'
-            '<path d="M0 0v6" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.75"></path>'
-            '</pattern></defs>\n'
             '<rect width="941" height="400" x="0" y="0" id="0" fill="#ffffff"></rect>\n')
 
 
@@ -87,9 +77,6 @@ def bars(values: list[float], ymax: float, labels: list[str], title: str) -> str
         h = v / ymax * PLOT_H
         out.append(f'<path d="M{BAR_LEFT[i]:.3f} 330l{BAR_W:.3f} 0l0 -{h:g}l-{BAR_W:.3f} 0Z" '
                    f'fill="{COLORS[i]}"></path>')
-        if ENGINES[i][3]:
-            out.append(f'<path d="M{BAR_LEFT[i]:.3f} 330l{BAR_W:.3f} 0l0 -{h:g}l-{BAR_W:.3f} 0Z" '
-                       f'fill="url(#hatch)"></path>')
     for i, (label, v) in enumerate(zip(labels, values)):
         h = v / ymax * PLOT_H
         weight = ';font-weight:bold' if v == max(values) else ''
@@ -105,8 +92,7 @@ def bars(values: list[float], ymax: float, labels: list[str], title: str) -> str
     out.append('<text dominant-baseline="central" text-anchor="middle" '
                'style="font-size:11px;font-family:Microsoft YaHei;" '
                'transform="translate(470.5 382)" fill="#8A9099">'
-               'Hatched bars: desktop Python. Solid bars: iPhone 13. '
-               '78 images &#183; 88 PDF417 codes &#183; images decoded as stored</text>')
+               'iPhone 13 &#183; 78 images &#183; 88 PDF417 codes &#183; Release build</text>')
     return "\n".join(out) + "\n"
 
 
