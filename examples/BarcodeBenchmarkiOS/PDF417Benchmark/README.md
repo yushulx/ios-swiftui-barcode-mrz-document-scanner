@@ -11,7 +11,6 @@ iPhone 13, iOS 26.5.2, Release build:
 |---|---:|---:|---:|
 | Dynamsoft Barcode Reader (desktop template + localization) | 83 | **94.32%** | 196.9 |
 | Apple Vision | 82 | 93.18% | **33.3** |
-| Dynamsoft Barcode Reader (iOS camera template) | 69 | 78.41% | 203.6 |
 | Google ML Kit | 56 | 63.64% | 64.1 |
 | ZXing-CPP | 50 | 56.82% | 143.8 |
 
@@ -35,10 +34,11 @@ in `results/`, the cross-platform matrix in `results/platform_matrix.json`.
 re-encoded or otherwise prepared outside the SDK; the only scaling is the SDK's
 own `scaleDownThreshold` template parameter.
 
-### The iOS default template is camera-tuned
+### The iOS default template configures no localization model
 
-The iOS SDK's shipped `ReadBarcodes_Default` is built for a live camera preview,
-so it omits stages the desktop template relies on:
+The iOS SDK's shipped `ReadBarcodes_Default` is built for a live camera preview.
+It sets no localization model and omits stages the desktop template relies on,
+so it is not a like-for-like baseline for still-image decoding:
 
 | Stage group | Desktop template | iOS shipped template |
 |---|---|---|
@@ -60,7 +60,9 @@ Load the desktop template from `templates/` when decoding still images.
 | `full` | iOS template + 8-mode localization + `thr=99999` |
 | `full2300` | iOS template + 8-mode localization + `thr=2300` |
 
-Progression on device: `default` 69 → `pyTemplate` 77 → `full` 80 → `pyNeural` 83 codes.
+Progression on device with the desktop template: `pyTemplate` 77 → `pyNeural` 83 codes.
+The iOS default template is excluded from this progression because it configures
+no localization model.
 
 ### Symbology mode
 

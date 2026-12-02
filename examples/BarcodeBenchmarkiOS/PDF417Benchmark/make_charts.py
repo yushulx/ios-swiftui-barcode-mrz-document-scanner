@@ -1,9 +1,10 @@
 """Regenerate the two article bar charts (941 x 400).
 
-Five bars, all measured on the iPhone 13: the tuned and default Dynamsoft
-configurations from results/platform_matrix.json, plus ML Kit, ZXing-CPP and
-Apple Vision from results/summary.json. Desktop numbers are quoted in the
-article text, not plotted. Keeps the ECharts-style geometry.
+Four bars, all measured on the iPhone 13: Dynamsoft Barcode Reader with the
+desktop template and localization model from results/platform_matrix.json, plus
+ML Kit, ZXing-CPP and Apple Vision from results/summary.json. The iOS default
+template is not plotted because it configures no localization model, and the
+desktop numbers are quoted in the article text rather than charted.
 
 Usage:
     python3 make_charts.py --images-dir /path/to/codepool/img/2021/pdf417_benchmark
@@ -20,18 +21,17 @@ from pathlib import Path
 #   ("desktop", key) -> results/platform_matrix.json ["desktop"][key]
 #   ("summary", key) -> results/summary.json ["engines"][key]
 ENGINES = [
-    ("Dynamsoft (tuned)",   "ios",     "pyNeural", False),
-    ("Dynamsoft (default)", "ios",     "baseline", False),
-    ("Google ML Kit",       "summary", "mlkit",    False),
-    ("ZXing-CPP",           "summary", "zxingcpp", False),
-    ("Apple Vision",        "summary", "vision",   False),
+    ("Dynamsoft Barcode Reader", "ios",     "pyNeural", False),
+    ("Google ML Kit",            "summary", "mlkit",    False),
+    ("ZXing-CPP",                "summary", "zxingcpp", False),
+    ("Apple Vision",             "summary", "vision",   False),
 ]
 # Distinct hues per engine so the bars stay readable in print and grayscale.
-COLORS = ["#1B6AC9", "#83B9EC", "#F0A63A", "#8B6FD1", "#17998F"]
+COLORS = ["#1B6AC9", "#F0A63A", "#8B6FD1", "#17998F"]
 PLOT_LEFT, PLOT_RIGHT = 94.1, 846.9
 STEP = (PLOT_RIGHT - PLOT_LEFT) / len(ENGINES)
 X_CENTERS = [PLOT_LEFT + STEP * (i + 0.5) for i in range(len(ENGINES))]
-BAR_W = STEP * 0.55
+BAR_W = STEP * 0.48
 BAR_LEFT = [x - BAR_W / 2 for x in X_CENTERS]
 BASE_Y = 330.0
 PLOT_H = 270.0
