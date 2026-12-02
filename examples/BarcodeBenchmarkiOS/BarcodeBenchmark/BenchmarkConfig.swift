@@ -51,10 +51,110 @@ class BenchmarkConfig {
     /// StatisticsMarks, Centre, End (see DSBarcodeReaderModes.h).
     static let dynamsoftFullLocalization: [Int] = [2, 8, 4, 16, 512, 32, 128, -1]
 
+    /// How the received bitmap is handed to the barcode SDK.
+    ///
+    /// `uiImage` passes `UIImage` straight to `captureFromImage`, which lets the
+    /// SDK do its own UIImage -> pixel-buffer conversion. `pixelBuffer` converts
+    /// once to a plain BGRA `CVPixelBuffer` first, matching what a desktop runner
+    /// gives the SDK: an explicit, colour-space-free pixel matrix. The SDK
+    /// settings are identical either way, so this isolates the transfer path.
+    enum ImageInputMode: String, CaseIterable {
+        case uiImage  = "uiImage"
+        case bgrBytes = "bgrBytes"
+    }
+
+    /// Longest-side cap applied by `ReadBarcodes_Default` through the template
+    /// parameter `scaleDownThreshold`. Kept as a named constant so the tuned
+    /// profiles and the article describe the same number.
+    static let defaultScaleDownThreshold: Int = 2300
+
+    /// PDF417-specialised template built from the SDK's own `task-pdf-417`
+    /// task setting. The stock `ReadBarcodes_Default` path uses the generic
+    /// `OneDLocalization` model and a single DIRECT_BINARIZATION pass, which is
+    /// why tuning modes on it plateaus. This template uses the dedicated
+    /// `PDF417Localization` Core ML model plus three deblur passes, and scales
+    /// with the same `scaleDownThreshold` parameter - no caller-side resize.
+    static func pdf417Template(scaleDownThreshold: Int) -> String {
+        """
+        {
+            "GlobalParameter": { "IntraOpNumThreads": 2 },
+            "CaptureVisionTemplates": [
+                {
+                    "Name": "ReadPDF417_Tuned",
+                    "ImageROIProcessingNameArray": ["roi-pdf417"],
+                    "MaxParallelTasks": 0,
+                    "Timeout": 10000
+                }
+            ],
+            "TargetROIDefOptions": [
+                { "Name": "roi-pdf417", "TaskSettingNameArray": ["task-pdf417-tuned"] }
+            ],
+            "BarcodeReaderTaskSettingOptions": [
+                {
+                    "Name": "task-pdf417-tuned",
+                    "BarcodeFormatIds": ["BF_PDF417"],
+                    "ExpectedBarcodesCount": 0,
+                    "MaxThreadsInOneTask": 4,
+                    "SectionArray": [
+                        {
+                            "Section": "ST_BARCODE_LOCALIZATION",
+                            "ImageParameterName": "ip-pdf417-tuned",
+                            "StageArray": [{
+                                "Stage": "SST_LOCALIZE_CANDIDATE_BARCODES",
+                                "LocalizationModes": [
+                                    { "Mode": "LM_NEURAL_NETWORK",
+                                      "ModelNameArray": ["PDF417Localization"] }
+                                ]
+                            }]
+                        },
+                        {
+                            "Section": "ST_BARCODE_DECODING",
+                            "ImageParameterName": "ip-pdf417-tuned",
+                            "StageArray": [{
+                                "Stage": "SST_DECODE_BARCODES",
+                                "DeblurModes": [
+                                    { "Mode": "DM_BASED_ON_LOC_BIN" },
+                                    { "Mode": "DM_DIRECT_BINARIZATION" },
+                                    { "Mode": "DM_DEEP_ANALYSIS" },
+                                    { "Mode": "DM_THRESHOLD_BINARIZATION" },
+                                    { "Mode": "DM_GRAY_EQUALIZATION" }
+                                ]
+                            }]
+                        }
+                    ]
+                }
+            ],
+            "ImageParameterOptions": [
+                {
+                    "Name": "ip-pdf417-tuned",
+                    "ApplicableStages": [
+                        {
+                            "Stage": "SST_SCALE_IMAGE",
+                            "ImageScaleSetting": {
+                                "ScaleType": "ST_SCALE_DOWN",
+                                "ReferenceEdge": "RE_LONGER_EDGE",
+                                "EdgeLengthThreshold": \(scaleDownThreshold)
+                            }
+                        },
+                        {
+                            "Stage": "SST_TRANSFORM_GRAYSCALE",
+                            "GrayscaleTransformationModes": [{ "Mode": "GTM_ORIGINAL" }]
+                        }
+                    ]
+                }
+            ]
+        }
+        """
+    }
+
     /// Runtime-switchable Dynamsoft profiles for HTTP A/B experiments.
     /// Send `dbrProfile=<rawValue>` as a multipart field with /api/benchmark.
-    /// 512 is DSLocalizationModeNeuralNetwork; the 2300 variants keep the
-    /// stock template's downscale threshold instead of disabling it.
+    /// 512 is DSLocalizationModeNeuralNetwork.
+    ///
+    /// Every profile decodes the image exactly as uploaded. Downscaling is the
+    /// SDK's own template parameter `scaleDownThreshold`: any image whose
+    /// longest side exceeds it is resized inside the SDK, so no caller has to
+    /// prepare the bitmap. Stock `ReadBarcodes_Default` ships with 2300.
     enum DynamsoftProfile: String, CaseIterable {
         case full          = "full"
         case noNeural      = "noNeural"
@@ -63,9 +163,16 @@ class BenchmarkConfig {
         case defaultPreset = "default"
         case neuralOnly    = "neuralOnly"
 
+        /// Uses the PDF417-specialised template (`PDF417Localization` model +
+        /// three deblur passes) instead of mode-tweaking `ReadBarcodes_Default`.
+        /// Scaling is still the SDK's `scaleDownThreshold`.
+        case pdf417Tuned   = "pdf417Tuned"
+
+        var usesPDF417Template: Bool { self == .pdf417Tuned }
+
         var localizationModes: [Int] {
             switch self {
-            case .full, .full2300:
+            case .full, .full2300, .pdf417Tuned:
                 return [2, 8, 4, 16, 512, 32, 128, -1]
             case .noNeural, .noNeural2300:
                 return [2, 8, 4, 16, 32, 128, -1, -1]
@@ -76,12 +183,15 @@ class BenchmarkConfig {
             }
         }
 
+        /// SDK template parameter `scaleDownThreshold`. Images larger than this
+        /// on the longest side are downscaled by the SDK itself; 99999 keeps the
+        /// original resolution.
         var scaleDownThreshold: Int {
             switch self {
             case .full, .noNeural, .neuralOnly:
                 return 99999
-            case .full2300, .noNeural2300, .defaultPreset:
-                return 2300
+            case .full2300, .noNeural2300, .defaultPreset, .pdf417Tuned:
+                return defaultScaleDownThreshold
             }
         }
     }

@@ -31,6 +31,8 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
     /// Last profile applied through the HTTP A/B hook, plus what the SDK read back.
     private(set) var activeProfile: BenchmarkConfig.DynamsoftProfile = .full
     private(set) var activeSettingsDescription: String = "initial"
+    /// Which transfer path is used; switchable over HTTP for A/B runs.
+    var inputMode: BenchmarkConfig.ImageInputMode = .uiImage
 
     /// - Parameter pdf417Profile: true ONLY for the opt-in PDF417 reader set.
     ///   The default (`false`) keeps the stock all-format, speed-tuned camera
@@ -85,11 +87,28 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
             return false
         }
         do {
+            if profile.usesPDF417Template {
+                // Load the PDF417-specialised template. Its own SST_SCALE_IMAGE
+                // stage does the downscaling at `scaleDownThreshold`, so the
+                // uploaded bitmap is still never touched by the caller.
+                let json = BenchmarkConfig.pdf417Template(
+                    scaleDownThreshold: profile.scaleDownThreshold)
+                _ = try cvr.initSettings(json)
+                activeSettingsDescription = "template=ReadPDF417_Tuned thr=\(profile.scaleDownThreshold)"
+                activeProfile = profile
+                return true
+            }
+            // Switching away from the specialised template: re-init the stock one.
+            if activeProfile.usesPDF417Template {
+                _ = try cvr.initSettingsFromFile("dcv-mobile-templates.json")
+            }
             let settings = try cvr.getSimplifiedSettings("ReadBarcodes_Default")
             settings.barcodeSettings?.barcodeFormatIds =
                 DynamsoftCaptureVisionBundle.BarcodeFormat(rawValue: BenchmarkConfig.dynamsoftPDF417)
-            settings.barcodeSettings?.localizationModes =
-                profile.localizationModes.map { NSNumber(value: $0) }
+            if !profile.usesPDF417Template {
+                settings.barcodeSettings?.localizationModes =
+                    profile.localizationModes.map { NSNumber(value: $0) }
+            }
             settings.barcodeSettings?.scaleDownThreshold = profile.scaleDownThreshold
             let ok = try cvr.updateSettings("ReadBarcodes_Default", settings: settings)
             let readBack = try cvr.getSimplifiedSettings("ReadBarcodes_Default")
@@ -106,8 +125,74 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
     }
 
     func detectBarcodes(in image: UIImage) async throws -> [BarcodeInfo] {
-        let result = cvr.captureFromImage(image, templateName: "ReadBarcodes_Default")
-        return parseResult(result, imageSize: image.size)
+        // The image is decoded exactly as received. Downscaling is the SDK's own
+        // `scaleDownThreshold` template parameter, so no caller ever has to
+        // prepare the bitmap and no resize cost hides outside the measurement.
+        switch inputMode {
+        case .uiImage:
+            let result = cvr.captureFromImage(image, templateName: activeTemplateName)
+            return parseResult(result, imageSize: image.size)
+        case .bgrBytes:
+            // Hand the SDK a plain BGR byte matrix - the same shape a desktop
+            // runner passes as a cv2 ndarray - instead of letting it convert the
+            // UIImage. SDK settings are identical, so any change in read rate
+            // can only come from the transfer path.
+            guard let data = Self.bgrImageData(from: image) else {
+                throw DetectionError.invalidImage
+            }
+            let result = cvr.captureFromBuffer(data, templateName: activeTemplateName)
+            return parseResult(result, imageSize: image.size)
+        }
+    }
+
+    /// Packs the image into an 8-bits-per-channel BGR buffer, matching the
+    /// channel order OpenCV hands the SDK on desktop.
+    private static func bgrImageData(from image: UIImage) -> ImageData? {
+        guard let cgImage = image.cgImage else { return nil }
+        let w = cgImage.width, h = cgImage.height
+        guard w > 0, h > 0 else { return nil }
+        let stride = w * 3
+        // Core Graphics on iOS only gives a fast path for 32bpp textures, so render
+        // into BGRA and then strip alpha into a packed BGR matrix.
+        let bgraStride = w * 4
+        var bgra = [UInt8](repeating: 0, count: bgraStride * h)
+        let space = CGColorSpaceCreateDeviceRGB()
+        let ok: Bool = bgra.withUnsafeMutableBytes { raw -> Bool in
+            guard let ctx = CGContext(
+                data: raw.baseAddress, width: w, height: h, bitsPerComponent: 8,
+                bytesPerRow: bgraStride, space: space,
+                bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue
+                    | CGBitmapInfo.byteOrder32Little.rawValue) else { return false }
+            ctx.draw(cgImage, in: CGRect(x: 0, y: 0, width: w, height: h))
+            return true
+        }
+        guard ok else {
+            print("bgrBytes: CGContext creation failed (\(w)x\(h), stride \(bgraStride))")
+            return nil
+        }
+        var bgr = [UInt8](repeating: 0, count: stride * h)
+        bgra.withUnsafeBufferPointer { src in
+            bgr.withUnsafeMutableBufferPointer { dst in
+                for y in 0..<h {
+                    let s = y * bgraStride, d = y * stride
+                    var si = s, di = d
+                    for _ in 0..<w {
+                        dst[di]     = src[si]      // B
+                        dst[di + 1] = src[si + 1]  // G
+                        dst[di + 2] = src[si + 2]  // R
+                        si += 4; di += 3
+                    }
+                }
+            }
+        }
+        return ImageData(bytes: Data(bgr), width: UInt(w), height: UInt(h),
+                         stride: UInt(stride), format: .BGR888, orientation: 0, tag: nil)
+    }
+
+    /// `ReadBarcodes_Default` for every profile except `pdf417Tuned`, which
+    /// loads the PDF417-specialised template once in `applyProfile`.
+    private var activeTemplateName: String {
+        activeProfile.usesPDF417Template ? "ReadPDF417_Tuned" : "ReadBarcodes_Default"
     }
 
     func detectBarcodes(in pixelBuffer: CVPixelBuffer) async throws -> [BarcodeInfo] {

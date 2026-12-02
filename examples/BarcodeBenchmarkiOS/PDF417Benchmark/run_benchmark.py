@@ -49,10 +49,12 @@ def is_pdf417(fmt: str) -> bool:
     return key in {"PDF417", "PDF_417"} or key.startswith("PDF417")
 
 
-def post_image(host: str, port: int, path: Path, timeout: int = 180) -> dict:
+def post_image(host: str, port: int, path: Path, timeout: int = 180,
+               dbr_profile: str | None = None,
+               image_input: str | None = None) -> dict:
     boundary = "----pdf417bench" + uuid.uuid4().hex
     payload = path.read_bytes()
-    body = b"".join([
+    parts = [
         f"--{boundary}\r\n".encode(),
         f'Content-Disposition: form-data; name="file"; filename="{path.name}"\r\n'.encode(),
         f"Content-Type: image/jpeg\r\n\r\n".encode(),
@@ -62,8 +64,25 @@ def post_image(host: str, port: int, path: Path, timeout: int = 180) -> dict:
         f"\r\n--{boundary}\r\n".encode(),
         # Explicit opt-in: without this field the app scans ALL barcode formats.
         b'Content-Disposition: form-data; name="benchmarkMode"\r\n\r\npdf417\r\n',
-        f"\r\n--{boundary}--\r\n".encode(),
-    ])
+    ]
+    if dbr_profile:
+        # Selects a Dynamsoft runtime profile inside the app. Any resizing it
+        # implies happens on the phone and is charged to the reported timeMs.
+        parts += [
+            f"\r\n--{boundary}\r\n".encode(),
+            b'Content-Disposition: form-data; name="dbrProfile"\r\n\r\n'
+            + dbr_profile.encode() + b"\r\n",
+        ]
+    if image_input:
+        # Which transfer path the app uses to hand the bitmap to the SDK:
+        # "uiImage" (SDK converts) or "bgrBytes" (plain BGR matrix).
+        parts += [
+            f"\r\n--{boundary}\r\n".encode(),
+            b'Content-Disposition: form-data; name="imageInput"\r\n\r\n'
+            + image_input.encode() + b"\r\n",
+        ]
+    parts.append(f"\r\n--{boundary}--\r\n".encode())
+    body = b"".join(parts)
     req = urllib.request.Request(
         f"http://{host}:{port}/api/benchmark",
         data=body,
@@ -176,6 +195,14 @@ def main() -> None:
     ap.add_argument("--output", default="results")
     ap.add_argument("--score-only", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="only run the first N images (smoke test)")
+    ap.add_argument("--dbr-profile", default=None,
+                    help="Dynamsoft profile selected inside the app: full, noNeural, noNeural2300, "
+                         "full2300, default, neuralOnly, pdf417Tuned. Omit to leave the app's current "
+                         "setting alone. Images are always uploaded untouched; the only scaling is the "
+                         "SDK's own scaleDownThreshold template parameter.")
+    ap.add_argument("--image-input", default=None, choices=["uiImage", "bgrBytes"],
+                    help="How the app hands the bitmap to the SDK: uiImage (SDK converts "
+                         "the UIImage) or bgrBytes (app packs a plain BGR matrix first).")
     args = ap.parse_args()
 
     here = Path(__file__).resolve().parent
@@ -207,7 +234,9 @@ def main() -> None:
                 print(f"[{i}/{len(names)}] {name} — MISSING IMAGE", flush=True)
                 continue
             try:
-                data = post_image(args.host, args.port, path)
+                data = post_image(args.host, args.port, path,
+                                  dbr_profile=args.dbr_profile,
+                                  image_input=args.image_input)
                 data["fileName"] = name
                 out.write_text(json.dumps(data, ensure_ascii=False, indent=2))
                 counts = ", ".join(f"{e}={(data.get(e) or {}).get('count', '?')}" for e in ENGINES)
@@ -216,6 +245,20 @@ def main() -> None:
                 print(f"[{i}/{len(names)}] {name} — FAILED: {exc}", flush=True)
 
     summary = score(dataset, results)
+    if args.dbr_profile:
+        summary["dbr_profile"] = args.dbr_profile
+        pre = []
+        for stem in sorted(gt for gt in [p.stem for p in (results / "per_image").glob("*.json")]):
+            d = json.loads((results / "per_image" / f"{stem}.json").read_text(encoding="utf-8"), strict=False)
+            p = (d.get("dynamsoft") or {}).get("preprocessMs")
+            if p:
+                pre.append(float(p))
+        if pre:
+            summary["dynamsoft_preprocess"] = {
+                "images_resized": len(pre),
+                "avg_preprocess_ms": round(sum(pre) / len(pre), 2),
+                "note": "subset of avg_time_ms: in-app resize, included in the measured decode time",
+            }
     (results / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
 
     lines = [

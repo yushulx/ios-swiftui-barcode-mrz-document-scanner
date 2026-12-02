@@ -238,6 +238,14 @@ class BenchmarkWebServer {
             BenchmarkConfig.DynamsoftProfile(rawValue: $0.trimmingCharacters(in: .whitespaces))
         }
 
+        // Optional transfer-path A/B: "uiImage" (SDK converts the UIImage) or
+        // "pixelBuffer" (app hands over a plain BGRA buffer). SDK settings are
+        // identical, so a difference can only come from the transfer path.
+        let inputField = extractTextField(named: "imageInput", from: body, boundary: boundary)
+        let inputMode = inputField.flatMap {
+            BenchmarkConfig.ImageInputMode(rawValue: $0.trimmingCharacters(in: .whitespaces))
+        }
+
         guard let vm = viewModel else {
             sendJSONResponse("{\"error\":\"Server not ready\"}", connection: connection)
             return
@@ -254,6 +262,9 @@ class BenchmarkWebServer {
             // A/B profiles are confined to the opt-in reader, never the default.
             if mode == .pdf417, let profile {
                 await MainActor.run { _ = dynDet.applyProfile(profile) }
+            }
+            if mode == .pdf417, let inputMode {
+                await MainActor.run { dynDet.inputMode = inputMode }
             }
 
             if isVideo {

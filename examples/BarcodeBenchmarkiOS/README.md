@@ -54,7 +54,7 @@ Then **open `BarcodeBenchmark.xcworkspace`** (not `.xcodeproj`) for all subseque
 
 ### 2. Dynamsoft Barcode Reader (SPM — automatic)
 
-The `barcode-reader-spm` package (`v11.4.1200`) is already declared in `project.pbxproj`. Xcode resolves it automatically on first build.
+The `barcode-reader-spm` package (`v11.6.5000`) is already declared in `project.pbxproj`. Xcode resolves it automatically on first build.
 
 Request a [30-day free key](https://www.dynamsoft.com/customer/license/trialLicense/?product=dcv&package=cross-platform).
 
@@ -64,8 +64,12 @@ Native iOS framework — no additional setup required.
 
 ### 4. ZXing-CPP (SPM — automatic)
 
-The `zxing-cpp` package (`v2.3.0+`) is already declared in `project.pbxproj`. Xcode resolves it automatically on first build. See the [ZXing-CPP iOS wrapper](https://github.com/zxing-cpp/zxing-cpp/tree/master/wrappers/ios) for details.
+The `zxing-cpp` package (`v3.1.1`) is already declared in `project.pbxproj`. Xcode resolves it automatically on first build. See the [ZXing-CPP iOS wrapper](https://github.com/zxing-cpp/zxing-cpp/tree/master/wrappers/ios) for details.
 
 
 ## Blog
 [iOS Barcode SDK Benchmark: Dynamsoft vs ML Kit, Apple Vision, and ZXing-CPP in SwiftUI](https://www.dynamsoft.com/codepool/ios-barcode-scanner-benchmark-app-swiftui.html)
+
+## PDF417 benchmark
+
+[`PDF417Benchmark/`](PDF417Benchmark/) re-runs the [PDF417 SDK benchmark](https://www.dynamsoft.com/codepool/pdf417-reading-benchmark-and-comparison.html) article on the 78-image / 88-code dataset. It includes the downloader, the batch runner that drives this app's HTTP endpoint, the chart generator and the raw per-image results.
