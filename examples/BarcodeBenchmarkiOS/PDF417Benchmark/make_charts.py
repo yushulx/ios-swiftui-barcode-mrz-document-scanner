@@ -4,7 +4,7 @@ Four bars, all measured on the iPhone 13: Dynamsoft Barcode Reader with the
 desktop template and localization model from results/platform_matrix.json, plus
 ML Kit, ZXing-CPP and Apple Vision from results/summary.json. The iOS default
 template is not plotted because it configures no localization model, and the
-desktop numbers are quoted in the article text rather than charted.
+article text only.
 
 Usage:
     python3 make_charts.py --images-dir /path/to/codepool/img/2021/pdf417_benchmark
@@ -18,8 +18,7 @@ from pathlib import Path
 
 # (axis label, source, key, reserved)
 #   ("ios", key)     -> results/platform_matrix.json ["ios"][key]
-#   ("desktop", key) -> results/platform_matrix.json ["desktop"][key]
-#   ("summary", key) -> results/summary.json ["engines"][key]
+# #   ("summary", key) -> results/summary.json ["engines"][key]
 ENGINES = [
     ("Dynamsoft Barcode Reader", "ios",     "pyNeural", False),
     ("Google ML Kit",            "summary", "mlkit",    False),
@@ -38,7 +37,7 @@ PLOT_H = 270.0
 FONT = "font-size:11px;font-family:Microsoft YaHei;"
 LABEL_FONT = "font: normal normal 11px Microsoft YaHei"
 # Axis labels are two lines: SDK name on top, platform underneath.
-PLATFORM_TAG = {"ios": "iPhone 13", "desktop": "desktop", "summary": "iPhone 13"}
+PLATFORM_TAG = {"ios": "iPhone 13", "summary": "iPhone 13"}
 
 
 def svg_header() -> str:

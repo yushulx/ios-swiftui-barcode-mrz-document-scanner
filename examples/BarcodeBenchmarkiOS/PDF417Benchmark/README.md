@@ -14,15 +14,8 @@ iPhone 13, iOS 26.5.2, Release build:
 | Google ML Kit | 56 | 63.64% | 64.1 |
 | ZXing-CPP | 50 | 56.82% | 143.8 |
 
-Desktop Python, same template and settings, for reference:
-
-| Configuration | Detected / 88 | Reading Rate | Avg time (ms/image) |
-|---|---:|---:|---:|
-| Desktop template + localization + `thr=99999` | 83 | **94.32%** | 86.0 |
-| Desktop template as shipped | 78 | 88.64% | 76.6 |
-
 Reading rate = returned PDF417 results / 88 ground-truth codes. Raw records are
-in `results/`, the cross-platform matrix in `results/platform_matrix.json`.
+in `results/`; per-configuration summaries are in `results/platform_matrix.json`.
 
 ## Setup
 
