@@ -4,3 +4,10 @@ Pods/
 .DS_Store
 
 xcuserdata/
+
+# PDF417 benchmark corpus: fetched on demand, never committed (116 MB of images).
+# Restore from the PDF417Benchmark directory with:
+#   python3 download_dataset.py --project PDF417 --output dataset
+# Both rules are repeated in PDF417Benchmark/.gitignore as a local safety net.
+examples/BarcodeBenchmarkiOS/PDF417Benchmark/dataset/images/
+examples/BarcodeBenchmarkiOS/PDF417Benchmark/dataset/results.zip

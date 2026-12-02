@@ -1,0 +1,30 @@
+{
+  "width": 3552,
+  "height": 2000,
+  "dynamsoft": {
+    "count": 0,
+    "timeMs": 241.8,
+    "barcodes": []
+  },
+  "mlkit": {
+    "count": 0,
+    "timeMs": 59.2,
+    "barcodes": []
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 30.2,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "22N000004CVF7RE1VM30CAK71207008029080LR185C2KBXLGOV3JJ1JUTJHJ2N65NDR"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 0,
+    "timeMs": 149.3,
+    "barcodes": []
+  },
+  "fileName": "Excise_stamp_0050.jpg"
+}

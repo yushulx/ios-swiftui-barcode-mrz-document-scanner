@@ -187,7 +187,10 @@ class BenchmarkWebServer {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 let license = self.viewModel?.licenseState ?? "unknown"
-                let status = "{\"status\":\"running\",\"dynamsoft\":\(license == "valid"),\"dynamsoftLicense\":\"\(license)\",\"mlkit\":true,\"vision\":true,\"zxingcpp\":true}"
+                let det = self.viewModel?.pdf417DynamsoftDetector
+                let profile = det?.activeProfile.rawValue ?? "unknown"
+                let applied = self.escapeJSON(det?.activeSettingsDescription ?? "unknown")
+                let status = "{\"status\":\"running\",\"dynamsoft\":\(license == "valid"),\"dynamsoftLicense\":\"\(license)\",\"mlkit\":true,\"vision\":true,\"zxingcpp\":true,\"defaultMode\":\"\(BenchmarkConfig.defaultReaderFormatMode.rawValue)\",\"trigger\":\"benchmarkMode=pdf417\",\"dbrProfile\":\"\(profile)\",\"dbrSettings\":\"\(applied)\"}"
                 self.sendJSONResponse(status, connection: connection)
             }
         case ("GET", "/api/video-progress"):
@@ -219,6 +222,22 @@ class BenchmarkWebServer {
         let decoderField = extractTextField(named: "decoders", from: body, boundary: boundary)
         let selection = DecoderSelection(decoderField)
 
+        // Explicit opt-in trigger. Omitting the field — or sending an unknown
+        // value — resolves to the immutable default (`allFormats`), so the
+        // stock behaviour can never be changed by accident.
+        let modeField = extractTextField(named: "benchmarkMode", from: body, boundary: boundary)
+        let mode = modeField.flatMap {
+            BenchmarkConfig.ReaderFormatMode(rawValue: $0.trimmingCharacters(in: .whitespaces))
+        } ?? BenchmarkConfig.defaultReaderFormatMode
+
+        // Optional Dynamsoft A/B profile: "full", "noNeural", "noNeural2300",
+        // "full2300", "default", "neuralOnly". Only honoured in PDF417 mode,
+        // because it narrows the format list to PDF417.
+        let profileField = extractTextField(named: "dbrProfile", from: body, boundary: boundary)
+        let profile = profileField.flatMap {
+            BenchmarkConfig.DynamsoftProfile(rawValue: $0.trimmingCharacters(in: .whitespaces))
+        }
+
         guard let vm = viewModel else {
             sendJSONResponse("{\"error\":\"Server not ready\"}", connection: connection)
             return
@@ -226,8 +245,15 @@ class BenchmarkWebServer {
 
         Task { [weak self] in
             guard let self else { return }
+            // Default = the untouched all-format readers. Only an explicit
+            // `benchmarkMode=pdf417` selects the opt-in PDF417 reader set.
             let (dynDet, mlDet, visDet, zxDet) = await MainActor.run {
-                (vm.dynamsoftDetector, vm.mlkitDetector, vm.visionDetector, vm.zxingcppDetector)
+                let r = vm.readers(for: mode)
+                return (r.dynamsoft, r.mlkit, r.vision, r.zxingcpp)
+            }
+            // A/B profiles are confined to the opt-in reader, never the default.
+            if mode == .pdf417, let profile {
+                await MainActor.run { _ = dynDet.applyProfile(profile) }
             }
 
             if isVideo {
@@ -649,6 +675,14 @@ class BenchmarkWebServer {
                         </label>
                     </div>
                     
+                    <div class="format-mode">
+                        <label>
+                            <input type="checkbox" id="pdf417Mode">
+                            <span>PDF417-only (opt-in)</span>
+                        </label>
+                        <small>Default: all barcode formats. Enable only for the PDF417 corpus benchmark.</small>
+                    </div>
+
                     <div class="drop-zone" id="dropZone">
                         <div class="drop-zone-content">
                             <span class="drop-icon">📁</span>
@@ -756,6 +790,9 @@ class BenchmarkWebServer {
             color: #1a1a2e;
             font-weight: 600;
         }
+        .format-mode { margin-bottom: 20px; padding: 12px 16px; background: rgba(0,0,0,0.2); border-radius: 10px; }
+        .format-mode label { cursor: pointer; font-size: 0.9rem; }
+        .format-mode small { display: block; color: #888; margin-top: 6px; font-size: 0.78rem; }
         .drop-zone {
             border: 2px dashed rgba(255,255,255,0.3);
             border-radius: 15px;
@@ -1114,6 +1151,8 @@ class BenchmarkWebServer {
                 const formData = new FormData();
                 formData.append('file', file);
                 formData.append('fileType', isVideo ? 'video' : 'image');
+                const pdf417Mode = document.getElementById('pdf417Mode');
+                formData.append('benchmarkMode', pdf417Mode.checked ? 'pdf417' : 'allFormats');
                 
                 try {
                     const response = await fetch('/api/benchmark', { method: 'POST', body: formData });

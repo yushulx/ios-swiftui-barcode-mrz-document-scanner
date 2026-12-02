@@ -1,0 +1,44 @@
+{
+  "width": 3552,
+  "height": 2000,
+  "dynamsoft": {
+    "count": 2,
+    "timeMs": 177.0,
+    "barcodes": [
+      {
+        "format": "DATAMATRIX",
+        "text": "145-003055995781250517389466021005"
+      },
+      {
+        "format": "PHARMACODE_TWO_TRACK",
+        "text": "120"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 0,
+    "timeMs": 122.0,
+    "barcodes": []
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 66.4,
+    "barcodes": [
+      {
+        "format": "DATA_MATRIX",
+        "text": "145-003055995781250517389466021005"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 1,
+    "timeMs": 526.8,
+    "barcodes": [
+      {
+        "format": "DATA_MATRIX",
+        "text": "145-003055995781250517389466021005"
+      }
+    ]
+  },
+  "fileName": "Excise_stamp_0022.jpg"
+}

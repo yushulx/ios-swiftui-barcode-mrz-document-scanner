@@ -1,0 +1,40 @@
+{
+  "width": 1600,
+  "height": 1200,
+  "dynamsoft": {
+    "count": 1,
+    "timeMs": 41.1,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "M1GOUSEVA/OLGA        E6BJTLW HELMUCAY 0807 195Y009D0037  48>2180      B                29             0    AY 614382646           8"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 0,
+    "timeMs": 31.9,
+    "barcodes": []
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 18.3,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "M1GOUSEVA/OLGA        E6BJTLW HELMUCAY 0807 195Y009D0037  48>2180      B                29             0    AY 614382646           8"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 1,
+    "timeMs": 46.3,
+    "barcodes": [
+      {
+        "format": "PDF_417",
+        "text": "M1GOUSEVA/OLGA        E6BJTLW HELMUCAY 0807 195Y009D0037  48>2180      B                29             0    AY 614382646           8"
+      }
+    ]
+  },
+  "fileName": "Special_0094.jpg"
+}

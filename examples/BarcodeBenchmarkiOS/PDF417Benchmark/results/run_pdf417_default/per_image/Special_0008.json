@@ -1,0 +1,45 @@
+{
+  "width": 3328,
+  "height": 2373,
+  "dynamsoft": {
+    "count": 1,
+    "timeMs": 133.1,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "10\tA\t01\t01169017\tRadke\tHans\t29021928\t0911\t8035612\t0007780009\t5000\t1\t612063600\t380712103\t27042009\t1\t\t\t\tMöglinger Str. 92\tAsperg\tmhplus BKK\t71679\t61\t1\t\t\t27042009\t0728\tI25.9,\t\t09"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 1,
+    "timeMs": 111.8,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "10\tA\t01\t01169017\tRadke\tHans\t29021928\t0911\t8035612\t0007780009\t5000\t1\t612063600\t380712103\t27042009\t1\t\t\t\tMöglinger Str. 92\tAsperg\tmhplus BKK\t71679\t61\t1\t\t\t27042009\t0728\tI25.9,\t\t09"
+      }
+    ]
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 32.5,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "10\tA\t01\t01169017\tRadke\tHans\t29021928\t0911\t8035612\t0007780009\t5000\t1\t612063600\t380712103\t27042009\t1\t\t\t\tMöglinger Str. 92\tAsperg\tmhplus BKK\t71679\t61\t1\t\t\t27042009\t0728\tI25.9,\t\t09"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 1,
+    "timeMs": 148.0,
+    "barcodes": [
+      {
+        "format": "PDF_417",
+        "text": "10\tA\t01\t01169017\tRadke\tHans\t29021928\t0911\t8035612\t0007780009\t5000\t1\t612063600\t380712103\t27042009\t1\t\t\t\tMöglinger Str. 92\tAsperg\tmhplus BKK\t71679\t61\t1\t\t\t27042009\t0728\tI25.9,\t\t09"
+      }
+    ]
+  },
+  "fileName": "Special_0008.jpg"
+}

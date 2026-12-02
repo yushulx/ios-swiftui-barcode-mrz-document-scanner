@@ -1,0 +1,40 @@
+{
+  "width": 1645,
+  "height": 848,
+  "dynamsoft": {
+    "count": 1,
+    "timeMs": 25.8,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "AYS0101002002829551A3D"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 0,
+    "timeMs": 10.4,
+    "barcodes": []
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 17.3,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "AYS0101002002829551A3D"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 1,
+    "timeMs": 24.4,
+    "barcodes": [
+      {
+        "format": "PDF_417",
+        "text": "AYS0101002002829551A3D"
+      }
+    ]
+  },
+  "fileName": "Special_0242.jpg"
+}

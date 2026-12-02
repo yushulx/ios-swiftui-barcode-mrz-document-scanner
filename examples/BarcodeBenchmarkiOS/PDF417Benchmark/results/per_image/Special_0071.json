@@ -1,0 +1,45 @@
+{
+  "width": 800,
+  "height": 600,
+  "dynamsoft": {
+    "count": 1,
+    "timeMs": 14.6,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "[)>06:AS:PNEX571005H101:QT1:DM170623:LTCF:*[]"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 1,
+    "timeMs": 22.2,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "[)>06:AS:PNEX571005H101:QT1:DM170623:LTCF:*[]"
+      }
+    ]
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 16.0,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "[)>06:AS:PNEX571005H101:QT1:DM170623:LTCF:*[]"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 1,
+    "timeMs": 9.5,
+    "barcodes": [
+      {
+        "format": "PDF_417",
+        "text": "[)>06:AS:PNEX571005H101:QT1:DM170623:LTCF:*[]"
+      }
+    ]
+  },
+  "fileName": "Special_0071.jpg"
+}

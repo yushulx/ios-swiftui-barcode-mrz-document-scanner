@@ -15,7 +15,77 @@ class BenchmarkConfig {
     
     /// Toggle to use custom Dynamsoft template or default built-in template
     static var useCustomTemplate: Bool = false
-    
+
+    /// Symbology scope for a benchmark run. The app's stock behaviour — and
+    /// therefore the DEFAULT — is `.allFormats`: Dynamsoft BF_ALL, MLKit `.all`,
+    /// all Vision symbologies and the full ZXing format list. Nothing in the
+    /// default path is allowed to narrow that list.
+    ///
+    /// `.pdf417` is an OPT-IN trigger for the codepool PDF417 corpus only:
+    ///   • HTTP: multipart field `benchmarkMode=pdf417` on POST /api/benchmark
+    ///   • app UI: the "PDF417-only" toggle on the Image / Video screens
+    ///   • embedded web UI: the "PDF417-only" checkbox
+    /// Omitting the trigger everywhere keeps the original all-format behaviour.
+    enum ReaderFormatMode: String, CaseIterable {
+        case allFormats = "allFormats"
+        case pdf417 = "pdf417"
+    }
+
+    /// Immutable default. HTTP requests that omit `benchmarkMode` always resolve
+    /// to this, regardless of any in-app toggle, so remote runs stay reproducible.
+    /// There is deliberately NO mutable global mode: the only triggers are the
+    /// per-request multipart field and the per-screen toggles, both off by default.
+    static let defaultReaderFormatMode: ReaderFormatMode = .allFormats
+
+    /// DSBarcodeFormatPDF417 (1 << 25) from DSBarcodeFormat.h.
+    static let dynamsoftPDF417: UInt = 1 << 25
+
+    /// Mirror the "accuracy" tuning of the published Python runner
+    /// (examples/official/benchmark-legacy/common/benchmark_dynamsoft.py):
+    /// keep full resolution (the default 2300px threshold shrinks 2688px+
+    /// originals and loses small-module PDF417 codes) and use the full
+    /// localization mode list.
+    static let dynamsoftAccuracyTuning: Bool = true
+    static let dynamsoftScaleDownThreshold: Int = 99999
+    /// ConnectedBlocks, Lines, Statistics, ScanDirectly, NeuralNetwork,
+    /// StatisticsMarks, Centre, End (see DSBarcodeReaderModes.h).
+    static let dynamsoftFullLocalization: [Int] = [2, 8, 4, 16, 512, 32, 128, -1]
+
+    /// Runtime-switchable Dynamsoft profiles for HTTP A/B experiments.
+    /// Send `dbrProfile=<rawValue>` as a multipart field with /api/benchmark.
+    /// 512 is DSLocalizationModeNeuralNetwork; the 2300 variants keep the
+    /// stock template's downscale threshold instead of disabling it.
+    enum DynamsoftProfile: String, CaseIterable {
+        case full          = "full"
+        case noNeural      = "noNeural"
+        case noNeural2300  = "noNeural2300"
+        case full2300      = "full2300"
+        case defaultPreset = "default"
+        case neuralOnly    = "neuralOnly"
+
+        var localizationModes: [Int] {
+            switch self {
+            case .full, .full2300:
+                return [2, 8, 4, 16, 512, 32, 128, -1]
+            case .noNeural, .noNeural2300:
+                return [2, 8, 4, 16, 32, 128, -1, -1]
+            case .defaultPreset:
+                return [2, 16, 4, 8, -1, -1, -1, -1]
+            case .neuralOnly:
+                return [512, -1, -1, -1, -1, -1, -1, -1]
+            }
+        }
+
+        var scaleDownThreshold: Int {
+            switch self {
+            case .full, .noNeural, .neuralOnly:
+                return 99999
+            case .full2300, .noNeural2300, .defaultPreset:
+                return 2300
+            }
+        }
+    }
+
     /// Web server port
     static let serverPort: UInt16 = 8080
 
@@ -58,7 +128,7 @@ class BenchmarkConfig {
 
     /// Dynamsoft Barcode Reader trial license. Request your own at
     /// https://www.dynamsoft.com/customer/license/trialLicense/?product=dcv&package=cross-platform
-    static let dynamsoftLicenseKey: String = "DLS2eyJoYW5kc2hha2VDb2RlIjoiMjM0ODEwLU1qTTBPREV3TFZSeWFXRnNVSEp2YWciLCJtYWluU2VydmVyVVJMIjoiaHR0cHM6Ly9tZGxzLmR5bmFtc29mdG9ubGluZS5jb20vIiwib3JnYW5pemF0aW9uSUQiOiIyMzQ4MTAiLCJzdGFuZGJ5U2VydmVyVVJMIjoiaHR0cHM6Ly9zZGxzLmR5bmFtc29mdG9ubGluZS5jb20vIiwiY2hlY2tDb2RlIjoxNzYwOTE2OTkyfQ=="
+    static let dynamsoftLicenseKey: String = "DLS2eyJoYW5kc2hha2VDb2RlIjoiMjAwMDAxLTE2NDk4Mjk3OTI2MzUiLCJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSIsInNlc3Npb25QYXNzd29yZCI6IndTcGR6Vm05WDJrcEQ5YUoifQ=="
     
     /// Dynamsoft Capture Vision Router template JSON
     static let dynamsoftTemplateJSON: String = """

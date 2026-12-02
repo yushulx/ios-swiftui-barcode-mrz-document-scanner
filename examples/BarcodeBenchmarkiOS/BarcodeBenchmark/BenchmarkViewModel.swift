@@ -52,6 +52,28 @@ class BenchmarkViewModel: ObservableObject {
     lazy var visionDetector = VisionBarcodeDetector()
     lazy var zxingcppDetector = ZXingCppBarcodeDetector()
 
+    /// Opt-in PDF417-only readers. These are used ONLY when a benchmark
+    /// explicitly triggers `.pdf417`; the shared instances above stay on the
+    /// stock all-format configuration for the camera overlay and every default
+    /// image / video / HTTP run.
+    let pdf417DynamsoftDetector = DynamsoftBarcodeDetector(pdf417Profile: true)
+    lazy var pdf417MlkitDetector = MLKitBarcodeDetector(pdf417Profile: true)
+    lazy var pdf417VisionDetector = VisionBarcodeDetector(pdf417Profile: true)
+    lazy var pdf417ZxingcppDetector = ZXingCppBarcodeDetector(pdf417Profile: true)
+
+    /// Resolve which reader set a run should use. `.allFormats` is the default
+    /// and returns the untouched stock instances.
+    func readers(for mode: BenchmarkConfig.ReaderFormatMode) -> ReaderSet {
+        switch mode {
+        case .allFormats:
+            return ReaderSet(dynamsoft: dynamsoftDetector, mlkit: mlkitDetector,
+                             vision: visionDetector, zxingcpp: zxingcppDetector)
+        case .pdf417:
+            return ReaderSet(dynamsoft: pdf417DynamsoftDetector, mlkit: pdf417MlkitDetector,
+                             vision: pdf417VisionDetector, zxingcpp: pdf417ZxingcppDetector)
+        }
+    }
+
     /// "valid", "invalid" or "pending" — surfaced by GET /api/status.
     var licenseState: String {
         switch dynamsoftDetector.licenseVerified {
@@ -141,6 +163,16 @@ class BenchmarkViewModel: ObservableObject {
         freeifaddrs(ifaddr)
         return address ?? "localhost"
     }
+}
+
+// MARK: - Reader Set
+/// The four readers a single benchmark run will use. `ReaderSet(.allFormats)`
+/// is the stock all-format configuration; `.pdf417` is opt-in only.
+struct ReaderSet {
+    let dynamsoft: DynamsoftBarcodeDetector
+    let mlkit: MLKitBarcodeDetector
+    let vision: VisionBarcodeDetector
+    let zxingcpp: ZXingCppBarcodeDetector
 }
 
 // MARK: - Benchmark Mode

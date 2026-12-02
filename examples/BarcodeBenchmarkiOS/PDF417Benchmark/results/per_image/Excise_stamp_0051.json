@@ -1,0 +1,25 @@
+{
+  "width": 3552,
+  "height": 2000,
+  "dynamsoft": {
+    "count": 0,
+    "timeMs": 638.3,
+    "barcodes": []
+  },
+  "mlkit": {
+    "count": 0,
+    "timeMs": 59.2,
+    "barcodes": []
+  },
+  "vision": {
+    "count": 0,
+    "timeMs": 38.6,
+    "barcodes": []
+  },
+  "zxingcpp": {
+    "count": 0,
+    "timeMs": 162.4,
+    "barcodes": []
+  },
+  "fileName": "Excise_stamp_0051.jpg"
+}

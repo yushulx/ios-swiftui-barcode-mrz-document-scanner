@@ -25,20 +25,41 @@ import DynamsoftBarcodeReaderBundle
 class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationListener {
 
     private let cvr: CaptureVisionRouter
+    private let pdf417Profile: Bool
     /// nil = license check still in flight, false = rejected or expired.
     private(set) var licenseVerified: Bool?
+    /// Last profile applied through the HTTP A/B hook, plus what the SDK read back.
+    private(set) var activeProfile: BenchmarkConfig.DynamsoftProfile = .full
+    private(set) var activeSettingsDescription: String = "initial"
 
-    override init() {
+    /// - Parameter pdf417Profile: true ONLY for the opt-in PDF417 reader set.
+    ///   The default (`false`) keeps the stock all-format, speed-tuned camera
+    ///   configuration and is used by every non-triggered benchmark path.
+    init(pdf417Profile: Bool = false) {
+        self.pdf417Profile = pdf417Profile
         cvr = CaptureVisionRouter()
         super.init()
         LicenseManager.initLicense(BenchmarkConfig.dynamsoftLicenseKey, verificationDelegate: self)
-        // The built-in preset ships BF_DEFAULT, which omits MaxiCode, DotCode,
-        // postal codes, MSI and Pharmacode — 1,900+ symbols in the synthetic
-        // corpus. Widen it to BF_ALL the same way the native and Android
-        // runners do, so the four readers face the same format list.
         do {
             let settings = try cvr.getSimplifiedSettings("ReadBarcodes_Default")
-            settings.barcodeSettings?.barcodeFormatIds = DynamsoftCaptureVisionBundle.BarcodeFormat(rawValue: 0xFFFF_FFFE_FFFF_FFFF)
+            if pdf417Profile {
+                settings.barcodeSettings?.barcodeFormatIds =
+                    DynamsoftCaptureVisionBundle.BarcodeFormat(rawValue: BenchmarkConfig.dynamsoftPDF417)
+                // Mobile defaults are tuned for a camera stream: they downscale
+                // images above 2300 px and use a short localization list. The
+                // published desktop benchmark keeps full resolution and the
+                // full localization list, which is required for small-module
+                // PDF417 codes in this corpus.
+                if BenchmarkConfig.dynamsoftAccuracyTuning {
+                    settings.barcodeSettings?.scaleDownThreshold = BenchmarkConfig.dynamsoftScaleDownThreshold
+                    settings.barcodeSettings?.localizationModes =
+                        BenchmarkConfig.dynamsoftFullLocalization.map { NSNumber(value: $0) }
+                }
+            } else {
+                // BF_ALL — unchanged stock behaviour for the camera overlay and
+                // every benchmark that did not opt into the PDF417 trigger.
+                settings.barcodeSettings?.barcodeFormatIds = DynamsoftCaptureVisionBundle.BarcodeFormat(rawValue: 0xFFFF_FFFE_FFFF_FFFF)
+            }
             try cvr.updateSettings("ReadBarcodes_Default", settings: settings)
         } catch {
             print("Dynamsoft settings error: \(error.localizedDescription)")
@@ -49,6 +70,38 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
         licenseVerified = isSuccess
         if !isSuccess {
             print("Dynamsoft license error: \(error?.localizedDescription ?? "Unknown error")")
+        }
+    }
+
+    /// Switch the opt-in PDF417 reader at runtime for HTTP A/B experiments.
+    /// Refuses to touch the default all-format reader, so a stray `dbrProfile`
+    /// field can never narrow the symbology list of an ordinary request.
+    /// The settings are read back afterwards so /api/status can prove the SDK
+    /// actually accepted the localization list and downscale threshold.
+    @discardableResult
+    func applyProfile(_ profile: BenchmarkConfig.DynamsoftProfile) -> Bool {
+        guard pdf417Profile else {
+            activeSettingsDescription = "ignored: default reader stays BF_ALL"
+            return false
+        }
+        do {
+            let settings = try cvr.getSimplifiedSettings("ReadBarcodes_Default")
+            settings.barcodeSettings?.barcodeFormatIds =
+                DynamsoftCaptureVisionBundle.BarcodeFormat(rawValue: BenchmarkConfig.dynamsoftPDF417)
+            settings.barcodeSettings?.localizationModes =
+                profile.localizationModes.map { NSNumber(value: $0) }
+            settings.barcodeSettings?.scaleDownThreshold = profile.scaleDownThreshold
+            let ok = try cvr.updateSettings("ReadBarcodes_Default", settings: settings)
+            let readBack = try cvr.getSimplifiedSettings("ReadBarcodes_Default")
+            let modes = (readBack.barcodeSettings?.localizationModes as? [NSNumber])?
+                .map { $0.intValue } ?? []
+            activeSettingsDescription = "ok=\(ok) modes=\(modes) thr=\(readBack.barcodeSettings?.scaleDownThreshold ?? -1)"
+            activeProfile = profile
+            return true
+        } catch {
+            activeSettingsDescription = "error=\(error.localizedDescription)"
+            print("Dynamsoft profile error: \(error.localizedDescription)")
+            return false
         }
     }
 
@@ -86,6 +139,11 @@ class DynamsoftBarcodeDetector: NSObject, BarcodeDetector, LicenseVerificationLi
 #else
 
 class DynamsoftBarcodeDetector: BarcodeDetector {
+    private(set) var activeProfile: BenchmarkConfig.DynamsoftProfile = .full
+    private(set) var activeSettingsDescription: String = "unavailable"
+    init(pdf417Profile: Bool = false) {}
+    @discardableResult
+    func applyProfile(_ profile: BenchmarkConfig.DynamsoftProfile) -> Bool { false }
     func detectBarcodes(in image: UIImage) async throws -> [BarcodeInfo] {
         throw DetectionError.notInitialized
     }
@@ -105,9 +163,14 @@ import MLKitVision
 class MLKitBarcodeDetector: BarcodeDetector {
 
     private let scanner: MLKitBarcodeScanning.BarcodeScanner
+    private let pdf417Profile: Bool
 
-    init() {
-        let options = BarcodeScannerOptions(formats: .all)
+    init(pdf417Profile: Bool = false) {
+        self.pdf417Profile = pdf417Profile
+        // MLKBarcodeFormatPDF417 = 0x0800 (MLKBarcodeScannerOptions.h).
+        let pdf417Formats = MLKitBarcodeScanning.BarcodeFormat(rawValue: 0x0800)
+        let restricted = pdf417Profile
+        let options = BarcodeScannerOptions(formats: restricted ? pdf417Formats : .all)
         scanner = MLKitBarcodeScanning.BarcodeScanner.barcodeScanner(options: options)
     }
 
@@ -174,6 +237,7 @@ class MLKitBarcodeDetector: BarcodeDetector {
 #else
 
 class MLKitBarcodeDetector: BarcodeDetector {
+    init(pdf417Profile: Bool = false) {}
     func detectBarcodes(in image: UIImage) async throws -> [BarcodeInfo] {
         throw DetectionError.notInitialized
     }
@@ -186,7 +250,12 @@ class MLKitBarcodeDetector: BarcodeDetector {
 
 // MARK: - Apple Vision Barcode Detector
 class VisionBarcodeDetector: BarcodeDetector {
-    
+    private let pdf417Profile: Bool
+
+    init(pdf417Profile: Bool = false) {
+        self.pdf417Profile = pdf417Profile
+    }
+
     func detectBarcodes(in image: UIImage) async throws -> [BarcodeInfo] {
         guard let cgImage = image.cgImage else {
             throw DetectionError.invalidImage
@@ -217,7 +286,7 @@ class VisionBarcodeDetector: BarcodeDetector {
             }
             
             // Request all supported barcode types
-            request.symbologies = [
+            request.symbologies = pdf417Profile ? [.pdf417] : [
                 .qr,
                 .code128,
                 .code39,
@@ -267,7 +336,7 @@ class VisionBarcodeDetector: BarcodeDetector {
                 continuation.resume(returning: barcodes)
             }
             
-            request.symbologies = [
+            request.symbologies = pdf417Profile ? [.pdf417] : [
                 .qr,
                 .code128,
                 .code39,
@@ -333,13 +402,17 @@ import CoreVideo
 class ZXingCppBarcodeDetector: BarcodeDetector {
 
     private let reader: ZXIBarcodeReader
+    private let pdf417Profile: Bool
 
     /// `options` mirrors the C++ runner in `datasets-from-dynamsoft/synthetic-benchmark`:
     /// all formats, try harder / rotate / invert / downscale, local-average binarizer,
     /// plain text, and a symbol cap instead of the wrapper's default of 255.
-    init(maxNumberOfSymbols: Int = BenchmarkConfig.zxingMaxSymbols) {
+    init(maxNumberOfSymbols: Int = BenchmarkConfig.zxingMaxSymbols, pdf417Profile: Bool = false) {
+        self.pdf417Profile = pdf417Profile
         let options = ZXIReaderOptions()
-        options.formats = BenchmarkConfig.zxingFormats.map { NSNumber(value: $0.rawValue) }
+        options.formats = pdf417Profile
+            ? [NSNumber(value: ZXIFormat.PDF_417.rawValue)]
+            : BenchmarkConfig.zxingFormats.map { NSNumber(value: $0.rawValue) }
         options.tryHarder = true
         options.tryRotate = true
         options.tryInvert = true
@@ -423,6 +496,7 @@ class ZXingCppBarcodeDetector: BarcodeDetector {
 #else
 
 class ZXingCppBarcodeDetector: BarcodeDetector {
+    init(maxNumberOfSymbols: Int = BenchmarkConfig.zxingMaxSymbols, pdf417Profile: Bool = false) {}
     func detectBarcodes(in image: UIImage) async throws -> [BarcodeInfo] {
         throw DetectionError.notInitialized
     }

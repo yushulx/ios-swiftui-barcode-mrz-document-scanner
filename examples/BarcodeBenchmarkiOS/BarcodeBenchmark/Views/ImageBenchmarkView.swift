@@ -13,6 +13,8 @@ struct ImageBenchmarkView: View {
     @State private var selectedItem: PhotosPickerItem?
     @State private var isRunningBenchmark = false
     @State private var statusMessage = ""
+    /// Explicit opt-in trigger. Off by default — the app scans all formats.
+    @State private var pdf417Only = false
     
     var body: some View {
         ScrollView {
@@ -89,6 +91,19 @@ struct ImageBenchmarkView: View {
                 }
             }
             
+            Toggle(isOn: $pdf417Only) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("PDF417-only (opt-in)")
+                        .font(.subheadline)
+                    Text("Default: all barcode formats")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+            }
+            .padding(12)
+            .background(Color(.secondarySystemGroupedBackground))
+            .cornerRadius(12)
+
             Button {
                 Task {
                     await runBenchmark()
@@ -156,7 +171,13 @@ struct ImageBenchmarkView: View {
     // MARK: - Run Benchmark
     private func runBenchmark() async {
         guard let image = viewModel.selectedImage else { return }
-        
+
+        let mode: BenchmarkConfig.ReaderFormatMode = pdf417Only ? .pdf417 : .allFormats
+        let (dynDet, mlDet, visDet, zxDet) = await MainActor.run {
+            let r = viewModel.readers(for: mode)
+            return (r.dynamsoft, r.mlkit, r.vision, r.zxingcpp)
+        }
+
         await MainActor.run {
             isRunningBenchmark = true
             viewModel.reset()
@@ -168,7 +189,7 @@ struct ImageBenchmarkView: View {
         }
         do {
             let startTime = Date()
-            let barcodes = try await viewModel.dynamsoftDetector.detectBarcodes(in: image)
+            let barcodes = try await dynDet.detectBarcodes(in: image)
             let endTime = Date()
             let timeMs = Int64((endTime.timeIntervalSince(startTime) * 1000))
             
@@ -189,7 +210,7 @@ struct ImageBenchmarkView: View {
         }
         do {
             let startTime = Date()
-            let barcodes = try await viewModel.mlkitDetector.detectBarcodes(in: image)
+            let barcodes = try await mlDet.detectBarcodes(in: image)
             let endTime = Date()
             let timeMs = Int64((endTime.timeIntervalSince(startTime) * 1000))
             
@@ -210,7 +231,7 @@ struct ImageBenchmarkView: View {
         }
         do {
             let startTime = Date()
-            let barcodes = try await viewModel.visionDetector.detectBarcodes(in: image)
+            let barcodes = try await visDet.detectBarcodes(in: image)
             let endTime = Date()
             let timeMs = Int64((endTime.timeIntervalSince(startTime) * 1000))
             
@@ -231,7 +252,7 @@ struct ImageBenchmarkView: View {
         }
         do {
             let startTime = Date()
-            let barcodes = try await viewModel.zxingcppDetector.detectBarcodes(in: image)
+            let barcodes = try await zxDet.detectBarcodes(in: image)
             let endTime = Date()
             let timeMs = Int64((endTime.timeIntervalSince(startTime) * 1000))
             

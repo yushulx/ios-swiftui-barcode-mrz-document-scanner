@@ -1,0 +1,40 @@
+{
+  "width": 987,
+  "height": 2420,
+  "dynamsoft": {
+    "count": 1,
+    "timeMs": 62.2,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "\u0002\u0002\u0007\u001bYow¹\u0004Ô\n;S'5G\u0007î·\t¹{¯ø0Þ½2\u0018Ãà\u0010¾KÖú\u0018÷K=¿ Ìè¡N¤$t'fDÜ*3V$Ùõ\u0002N¨À\u0014 ahµ@3`hµ@\u0007 \u000f)^\u0006­$\"\u0001\u0006h\u001bh\u001b\u0007öI ËvMÝ°sC\u001aàè¦Ê´2ËÅpn\rh\u001b\u0012"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 1,
+    "timeMs": 23.6,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "\u0002\n;S'5G\u0007î·\t¹{¯ø0Þ½2\u0018Ãà\u0010¾KÖú\u0018÷K=¿ Ìè¡N¤$t'fDÜ*3V$Ùõ\u0002N¨À\u0014 ahµ@3`hµ@\u0007 \u000f)"
+      }
+    ]
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 17.8,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "\u0002\u0000\u0002\u0000\u0007\u0000\u001bYow¹\u0004Ô\n;S'5G\u0007î·\t¹{¯ø0Þ½2\u0018Ãà\u0010¾KÖú\u0018÷K=¿ Ìè¡N¤$t'fDÜ*3V$Ùõ\u0002N¨À\u0014 ahµ@3`hµ@\u0007 \u000f)\u0000\u0000^\u0006­$\"\u0001\u0006h\u001bh\u001b\u0007öI\u0000 ËvMÝ°sC\u001a\u0000\u0000àè¦Ê´2ËÅpn\rh\u001b\u0012"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 0,
+    "timeMs": 49.8,
+    "barcodes": []
+  },
+  "fileName": "Special_0270.jpg"
+}

@@ -1,0 +1,40 @@
+{
+  "width": 3552,
+  "height": 2000,
+  "dynamsoft": {
+    "count": 1,
+    "timeMs": 157.5,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "22N00002V5ORQU6Z54B830Q606140270029493C5G466A88XVBL5OYCOFQS8K0QIY2D8"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 1,
+    "timeMs": 97.9,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "22N00002V5ORQU6Z54B830Q606140270029493C5G466A88XVBL5OYCOFQS8K0QIY2D8"
+      }
+    ]
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 32.2,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "22N00002V5ORQU6Z54B830Q606140270029493C5G466A88XVBL5OYCOFQS8K0QIY2D8"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 0,
+    "timeMs": 154.4,
+    "barcodes": []
+  },
+  "fileName": "Excise_stamp_0035.jpg"
+}

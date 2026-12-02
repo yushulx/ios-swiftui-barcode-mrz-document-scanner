@@ -22,6 +22,8 @@ struct VideoBenchmarkView: View {
     @State private var totalFrames = 0
     @State private var importedVideoURL: URL?
     @State private var errorMessage: String?
+    /// Explicit opt-in trigger. Off by default — the app scans all formats.
+    @State private var pdf417Only = false
     
     var body: some View {
         ScrollView {
@@ -122,6 +124,19 @@ struct VideoBenchmarkView: View {
                 }
             }
             
+            Toggle(isOn: $pdf417Only) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("PDF417-only (opt-in)")
+                        .font(.subheadline)
+                    Text("Default: all barcode formats")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+            }
+            .padding(12)
+            .background(Color(.secondarySystemGroupedBackground))
+            .cornerRadius(12)
+
             Button {
                 Task {
                     await runBenchmark()
@@ -220,6 +235,12 @@ struct VideoBenchmarkView: View {
     private func runBenchmark() async {
         guard let videoURL = viewModel.selectedVideoURL else { return }
         var didCompleteBenchmark = false
+
+        let mode: BenchmarkConfig.ReaderFormatMode = pdf417Only ? .pdf417 : .allFormats
+        let (dynDet, mlDet, visDet, zxDet) = await MainActor.run {
+            let r = viewModel.readers(for: mode)
+            return (r.dynamsoft, r.mlkit, r.vision, r.zxingcpp)
+        }
         
         await MainActor.run {
             isRunningBenchmark = true
@@ -252,7 +273,7 @@ struct VideoBenchmarkView: View {
             
             // Run Dynamsoft Benchmark
             await runDetectorBenchmark(
-                detector: viewModel.dynamsoftDetector,
+                detector: dynDet,
                 engineName: "Dynamsoft",
                 frames: frames,
                 totalFrames: totalFrameCount,
@@ -262,7 +283,7 @@ struct VideoBenchmarkView: View {
             
             // Run MLKit Benchmark
             await runDetectorBenchmark(
-                detector: viewModel.mlkitDetector,
+                detector: mlDet,
                 engineName: "MLKit",
                 frames: frames,
                 totalFrames: totalFrameCount,
@@ -272,7 +293,7 @@ struct VideoBenchmarkView: View {
             
             // Run Apple Vision Benchmark
             await runDetectorBenchmark(
-                detector: viewModel.visionDetector,
+                detector: visDet,
                 engineName: "Apple Vision",
                 frames: frames,
                 totalFrames: totalFrameCount,
@@ -282,7 +303,7 @@ struct VideoBenchmarkView: View {
             
             // Run ZXing-CPP Benchmark
             await runDetectorBenchmark(
-                detector: viewModel.zxingcppDetector,
+                detector: zxDet,
                 engineName: "ZXing-CPP",
                 frames: frames,
                 totalFrames: totalFrameCount,

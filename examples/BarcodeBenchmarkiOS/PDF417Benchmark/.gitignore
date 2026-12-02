@@ -1,0 +1,13 @@
+# Large binaries are reproducible from the public dataset endpoint.
+# Restore with: python3 download_dataset.py --project PDF417 --output dataset
+# (add --proxy http://127.0.0.1:7897 if your network requires a proxy)
+# The repository-root .gitignore repeats these two rules as a safety net.
+dataset/images/
+dataset/results.zip
+
+# Keep dataset/ground_truth/, dataset/project_manifest.json and results/
+# under version control: they are small and needed to re-score the run.
+
+__pycache__/
+*.pyc
+.DS_Store

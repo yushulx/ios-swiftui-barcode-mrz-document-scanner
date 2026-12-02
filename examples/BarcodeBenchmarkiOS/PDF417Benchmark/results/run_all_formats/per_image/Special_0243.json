@@ -1,0 +1,52 @@
+{
+  "width": 1609,
+  "height": 1691,
+  "dynamsoft": {
+    "count": 2,
+    "timeMs": 80.8,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "AYS010100200282955211E"
+      },
+      {
+        "format": "PDF417",
+        "text": "AYS0101002002829551A3D"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 0,
+    "timeMs": 23.8,
+    "barcodes": []
+  },
+  "vision": {
+    "count": 2,
+    "timeMs": 19.7,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "AYS0101002002829551A3D"
+      },
+      {
+        "format": "PDF417",
+        "text": "AYS010100200282955211E"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 2,
+    "timeMs": 238.0,
+    "barcodes": [
+      {
+        "format": "PDF_417",
+        "text": "AYS0101002002829551A3D"
+      },
+      {
+        "format": "PDF_417",
+        "text": "AYS010100200282955211E"
+      }
+    ]
+  },
+  "fileName": "Special_0243.jpg"
+}

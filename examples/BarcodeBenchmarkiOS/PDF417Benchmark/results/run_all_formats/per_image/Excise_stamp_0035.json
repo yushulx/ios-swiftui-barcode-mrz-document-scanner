@@ -1,0 +1,65 @@
+{
+  "width": 3552,
+  "height": 2000,
+  "dynamsoft": {
+    "count": 3,
+    "timeMs": 178.0,
+    "barcodes": [
+      {
+        "format": "DATAMATRIX",
+        "text": "216-05852736989301115361074894424"
+      },
+      {
+        "format": "EAN_13",
+        "text": "7804320628332"
+      },
+      {
+        "format": "PDF417",
+        "text": "22N00002V5ORQU6Z54B830Q606140270029493C5G466A88XVBL5OYCOFQS8K0QIY2D8"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 1,
+    "timeMs": 80.6,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "22N00002V5ORQU6Z54B830Q606140270029493C5G466A88XVBL5OYCOFQS8K0QIY2D8"
+      }
+    ]
+  },
+  "vision": {
+    "count": 3,
+    "timeMs": 39.2,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "22N00002V5ORQU6Z54B830Q606140270029493C5G466A88XVBL5OYCOFQS8K0QIY2D8"
+      },
+      {
+        "format": "EAN_13",
+        "text": "7804320628332"
+      },
+      {
+        "format": "DATA_MATRIX",
+        "text": "216-05852736989301115361074894424"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 2,
+    "timeMs": 361.5,
+    "barcodes": [
+      {
+        "format": "EAN_13",
+        "text": "7804320628332"
+      },
+      {
+        "format": "DATA_MATRIX",
+        "text": "216-05852736989301115361074894424"
+      }
+    ]
+  },
+  "fileName": "Excise_stamp_0035.jpg"
+}

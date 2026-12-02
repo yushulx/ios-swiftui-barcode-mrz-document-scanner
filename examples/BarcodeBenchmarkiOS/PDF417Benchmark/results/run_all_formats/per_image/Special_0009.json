@@ -1,0 +1,30 @@
+{
+  "width": 2550,
+  "height": 3300,
+  "dynamsoft": {
+    "count": 0,
+    "timeMs": 219.5,
+    "barcodes": []
+  },
+  "mlkit": {
+    "count": 0,
+    "timeMs": 111.8,
+    "barcodes": []
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 31.7,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "WSCT-3494568"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 0,
+    "timeMs": 347.1,
+    "barcodes": []
+  },
+  "fileName": "Special_0009.jpg"
+}

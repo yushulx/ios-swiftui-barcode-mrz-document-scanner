@@ -1,0 +1,35 @@
+{
+  "width": 1600,
+  "height": 1200,
+  "dynamsoft": {
+    "count": 1,
+    "timeMs": 38.2,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "M1GUSEVA/OLGAMS       E69E9BM HELFRALH 0853 195M022A0093 355>2180KO2195BLH              262204593663548  LH LH 999900906369099  *30600000005     "
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 0,
+    "timeMs": 14.5,
+    "barcodes": []
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 19.3,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "M1GUSEVA/OLGAMS       E69E9BM HELFRALH 0853 195M022A0093 355>2180KO2195BLH              262204593663548  LH LH 999900906369099  *30600000005     "
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 0,
+    "timeMs": 39.7,
+    "barcodes": []
+  },
+  "fileName": "Special_0102.jpg"
+}

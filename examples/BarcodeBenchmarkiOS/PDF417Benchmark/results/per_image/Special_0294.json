@@ -1,0 +1,52 @@
+{
+  "width": 2481,
+  "height": 3545,
+  "dynamsoft": {
+    "count": 2,
+    "timeMs": 166.4,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "M1GUSEVA/OLGAMS       EFYFHTM SVOHELSU 0203 206Y007C0005 100"
+      },
+      {
+        "format": "PDF417",
+        "text": "M1GUSEVA/OLGAMS       EFYFHTM SVOHELSU 0203 206Y007C0005 100"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 2,
+    "timeMs": 60.4,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "M1GUSEVA/OLGAMS       EFYFHTM SVOHELSU 0203 206Y007C0005 100"
+      },
+      {
+        "format": "PDF417",
+        "text": "M1GUSEVA/OLGAMS       EFYFHTM SVOHELSU 0203 206Y007C0005 100"
+      }
+    ]
+  },
+  "vision": {
+    "count": 2,
+    "timeMs": 30.1,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "M1GUSEVA/OLGAMS       EFYFHTM SVOHELSU 0203 206Y007C0005 100"
+      },
+      {
+        "format": "PDF417",
+        "text": "M1GUSEVA/OLGAMS       EFYFHTM SVOHELSU 0203 206Y007C0005 100"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 0,
+    "timeMs": 182.4,
+    "barcodes": []
+  },
+  "fileName": "Special_0294.jpg"
+}

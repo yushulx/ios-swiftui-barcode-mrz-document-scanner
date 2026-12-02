@@ -1,0 +1,13 @@
+{
+  "app_status": {
+    "status": "running",
+    "dynamsoft": true,
+    "dynamsoftLicense": "valid",
+    "mlkit": true,
+    "vision": true,
+    "zxingcpp": true
+  },
+  "host": "127.0.0.1",
+  "port": 8080,
+  "started_at": "2026-12-02 12:54:03"
+}

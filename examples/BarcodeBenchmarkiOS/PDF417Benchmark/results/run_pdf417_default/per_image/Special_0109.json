@@ -1,0 +1,35 @@
+{
+  "width": 1600,
+  "height": 1200,
+  "dynamsoft": {
+    "count": 1,
+    "timeMs": 60.6,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "AR00007642187"
+      }
+    ]
+  },
+  "mlkit": {
+    "count": 0,
+    "timeMs": 13.9,
+    "barcodes": []
+  },
+  "vision": {
+    "count": 1,
+    "timeMs": 20.1,
+    "barcodes": [
+      {
+        "format": "PDF417",
+        "text": "AR00007642187"
+      }
+    ]
+  },
+  "zxingcpp": {
+    "count": 0,
+    "timeMs": 33.8,
+    "barcodes": []
+  },
+  "fileName": "Special_0109.jpg"
+}
